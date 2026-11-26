@@ -30,7 +30,7 @@ Basada en `GDD/Game Design Document.md` y `GDD/Story Bible.md`.
 
 Objetivo: un personaje que camina hasta donde haces clic.
 
-- [ ] **1.1 Escena de prueba `Acto1.tscn`** con un `Sprite2D` o `ColorRect` como fondo (la pista).
+- [x] **1.1 Escena de prueba `Acto1.tscn`** con un `Sprite2D` o `ColorRect` como fondo (la pista).
   - Aprendes: nodos 2D, coordenadas, árbol de escena.
 - [ ] **1.2 `Jugador.tscn`** (`CharacterBody2D` + un rectángulo de color + `CollisionShape2D`).
 - [ ] **1.3 Caminar en línea recta al punto del clic** con un script GDScript (`_unhandled_input`, `velocity`, `move_and_slide`).

@@ -1,0 +1,86 @@
+[gd_scene format=3]
+
+[node name="Acto1" type="Node2D"]
+
+[node name="Fondo" type="Node2D" parent="."]
+
+[node name="Pared" type="ColorRect" parent="Fondo"]
+offset_right = 640.0
+offset_bottom = 210.0
+color = Color(0.55, 0.62, 0.7, 1)
+
+[node name="Suelo" type="ColorRect" parent="Fondo"]
+offset_top = 210.0
+offset_right = 640.0
+offset_bottom = 360.0
+color = Color(0.8, 0.6, 0.38, 1)
+
+[node name="LineaFondo" type="ColorRect" parent="Fondo"]
+offset_top = 210.0
+offset_right = 640.0
+offset_bottom = 212.0
+color = Color(1, 1, 1, 1)
+
+[node name="CanastaNorte" type="ColorRect" parent="Fondo"]
+offset_left = 290.0
+offset_top = 10.0
+offset_right = 350.0
+offset_bottom = 40.0
+color = Color(0.95, 0.95, 0.95, 1)
+
+[node name="Aro" type="ColorRect" parent="Fondo/CanastaNorte"]
+offset_left = 15.0
+offset_top = 30.0
+offset_right = 45.0
+offset_bottom = 34.0
+color = Color(0.95, 0.45, 0.1, 1)
+
+[node name="PuertaAlmacen" type="ColorRect" parent="Fondo"]
+offset_left = 30.0
+offset_top = 110.0
+offset_right = 90.0
+offset_bottom = 210.0
+color = Color(0.4, 0.25, 0.15, 1)
+
+[node name="Etiqueta" type="Label" parent="Fondo/PuertaAlmacen"]
+offset_top = -14.0
+offset_right = 60.0
+theme_override_font_sizes/font_size = 10
+text = "Almacén"
+horizontal_alignment = 1
+
+[node name="CajaEngranajes" type="ColorRect" parent="Fondo"]
+offset_left = 130.0
+offset_top = 140.0
+offset_right = 150.0
+offset_bottom = 160.0
+color = Color(0.3, 0.3, 0.32, 1)
+
+[node name="VerjaGradas" type="ColorRect" parent="Fondo"]
+offset_left = 500.0
+offset_top = 130.0
+offset_right = 620.0
+offset_bottom = 210.0
+color = Color(0.25, 0.25, 0.28, 1)
+
+[node name="Etiqueta" type="Label" parent="Fondo/VerjaGradas"]
+offset_top = -14.0
+offset_right = 120.0
+theme_override_font_sizes/font_size = 10
+text = "Verja gradas"
+horizontal_alignment = 1
+
+[node name="Banquillo" type="ColorRect" parent="Fondo"]
+offset_left = 180.0
+offset_top = 250.0
+offset_right = 300.0
+offset_bottom = 270.0
+color = Color(0.2, 0.35, 0.7, 1)
+
+[node name="Etiqueta" type="Label" parent="Fondo/Banquillo"]
+offset_top = 20.0
+offset_right = 120.0
+offset_bottom = 34.0
+theme_override_font_sizes/font_size = 10
+text = "Banquillo"
+horizontal_alignment = 1
