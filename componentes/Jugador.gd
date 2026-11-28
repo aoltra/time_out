@@ -1,15 +1,59 @@
 extends CharacterBody2D
-## El protagonista. De momento solo sabe caer y quedarse de pie en el suelo.
+## El protagonista. Cae con la gravedad y camina con el teclado
+## o hasta la X donde se hace clic.
 
 ## Aceleración de la gravedad, en píxeles por segundo al cuadrado.
 ## Cuanto más alta, más rápido cae (y más "pesado" se siente el salto).
 @export var gravedad: float = 900.0
+
+## Velocidad al caminar, en píxeles por segundo.
+@export var velocidad: float = 120.0
+
+## A qué distancia (en píxeles) del destino consideramos que ya hemos llegado.
+@export var margen_llegada: float = 2.0
+
+# Coordenada X del mundo a la que queremos ir.
+var destino_x: float = 0.0
+# ¿Estamos caminando hacia un destino?
+var tiene_destino: bool = false
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	# Solo nos interesa el botón izquierdo del ratón en el momento de pulsarlo.
+	# (Con "Emulate Mouse From Touch", un toque con el dedo llega como esto mismo.)
+	if event is InputEventMouseButton \
+			and event.button_index == MOUSE_BUTTON_LEFT \
+			and event.pressed:
+		# Posición del ratón en coordenadas del MUNDO (seguirá siendo correcta
+		# cuando la cámara se desplace en el paso 1.8).
+		destino_x = get_global_mouse_position().x
+		tiene_destino = true
 
 
 func _physics_process(delta: float) -> void:
 	# Si no estamos apoyados en nada, la gravedad aumenta la velocidad de caída.
 	if not is_on_floor():
 		velocity.y += gravedad * delta
+
+	# Teclado: get_axis() devuelve -1 (izquierda), 1 (derecha) o 0 (ninguna o las dos).
+	# No sabe qué teclas son: eso se decide en el Input Map.
+	var direccion_teclado: float = Input.get_axis("izquierda", "derecha")
+
+	# Movimiento horizontal. El teclado tiene prioridad sobre el clic.
+	if direccion_teclado != 0.0:
+		tiene_destino = false  # Usar el teclado cancela el destino del clic.
+		velocity.x = direccion_teclado * velocidad
+	elif tiene_destino:
+		var distancia: float = destino_x - global_position.x
+		if absf(distancia) <= margen_llegada:
+			# Hemos llegado: nos paramos.
+			velocity.x = 0.0
+			tiene_destino = false
+		else:
+			# signf() devuelve -1 si el destino está a la izquierda y 1 si está a la derecha.
+			velocity.x = signf(distancia) * velocidad
+	else:
+		velocity.x = 0.0
 
 	# Mueve el cuerpo según "velocity", choca con lo que encuentre
 	# y actualiza is_on_floor() para el siguiente fotograma.
