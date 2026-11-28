@@ -5,6 +5,9 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_suelo"]
 size = Vector2(640, 40)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_limite"]
+size = Vector2(20, 400)
+
 [node name="Acto1" type="Node2D"]
 
 [node name="Fondo" type="Node2D" parent="."]
@@ -364,6 +367,16 @@ default_color = Color(1, 1, 1, 1)
 [node name="Colision" type="CollisionShape2D" parent="SueloFisico"]
 position = Vector2(320, 340)
 shape = SubResource("RectangleShape2D_suelo")
+
+[node name="Limites" type="StaticBody2D" parent="."]
+
+[node name="Izquierdo" type="CollisionShape2D" parent="Limites"]
+position = Vector2(-10, 180)
+shape = SubResource("RectangleShape2D_limite")
+
+[node name="Derecho" type="CollisionShape2D" parent="Limites"]
+position = Vector2(650, 180)
+shape = SubResource("RectangleShape2D_limite")
 
 [node name="Jugador" parent="." instance=ExtResource("1_jugador")]
 position = Vector2(140, 150)
