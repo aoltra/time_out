@@ -3,7 +3,7 @@
 [ext_resource type="PackedScene" path="res://componentes/Jugador.tscn" id="1_jugador"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_suelo"]
-size = Vector2(640, 40)
+size = Vector2(1280, 40)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_limite"]
 size = Vector2(20, 400)
@@ -16,7 +16,7 @@ size = Vector2(20, 400)
 mouse_filter = 2
 offset_left = 0.0
 offset_top = 0.0
-offset_right = 640.0
+offset_right = 1280.0
 offset_bottom = 320.0
 color = Color(0.55, 0.62, 0.7, 1)
 
@@ -24,7 +24,7 @@ color = Color(0.55, 0.62, 0.7, 1)
 mouse_filter = 2
 offset_left = 0.0
 offset_top = 300.0
-offset_right = 640.0
+offset_right = 1280.0
 offset_bottom = 320.0
 color = Color(0.45, 0.5, 0.58, 1)
 
@@ -32,7 +32,7 @@ color = Color(0.45, 0.5, 0.58, 1)
 mouse_filter = 2
 offset_left = 0.0
 offset_top = 320.0
-offset_right = 640.0
+offset_right = 1280.0
 offset_bottom = 360.0
 color = Color(0.8, 0.6, 0.38, 1)
 
@@ -40,15 +40,106 @@ color = Color(0.8, 0.6, 0.38, 1)
 mouse_filter = 2
 offset_left = 0.0
 offset_top = 320.0
-offset_right = 640.0
+offset_right = 1280.0
 offset_bottom = 323.0
 color = Color(0.9, 0.72, 0.5, 1)
 
+[node name="CanastaSur" type="Node2D" parent="Fondo"]
+position = Vector2(20, 40)
+
+[node name="Cable" type="Line2D" parent="Fondo/CanastaSur"]
+points = PackedVector2Array(0, -40, 0, 0)
+width = 2.0
+default_color = Color(0.2, 0.2, 0.2, 1)
+
+[node name="Tablero" type="ColorRect" parent="Fondo/CanastaSur"]
+mouse_filter = 2
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 4.0
+offset_bottom = 50.0
+color = Color(0.95, 0.95, 0.95, 1)
+
+[node name="Aro" type="ColorRect" parent="Fondo/CanastaSur"]
+mouse_filter = 2
+offset_left = 4.0
+offset_top = 40.0
+offset_right = 28.0
+offset_bottom = 43.0
+color = Color(0.95, 0.45, 0.1, 1)
+
+[node name="Red" type="Line2D" parent="Fondo/CanastaSur"]
+points = PackedVector2Array(4, 43, 8, 60, 24, 60, 28, 43)
+width = 1.0
+default_color = Color(1, 1, 1, 1)
+
+[node name="PuertaVestibulo" type="ColorRect" parent="Fondo"]
+mouse_filter = 2
+offset_left = 90.0
+offset_top = 220.0
+offset_right = 150.0
+offset_bottom = 320.0
+color = Color(0.35, 0.45, 0.4, 1)
+
+[node name="Pomo" type="ColorRect" parent="Fondo/PuertaVestibulo"]
+mouse_filter = 2
+offset_left = 48.0
+offset_top = 50.0
+offset_right = 54.0
+offset_bottom = 56.0
+color = Color(0.85, 0.75, 0.2, 1)
+
+[node name="Etiqueta" type="Label" parent="Fondo/PuertaVestibulo"]
+offset_left = -10.0
+offset_top = -16.0
+offset_right = 70.0
+offset_bottom = -2.0
+theme_override_font_sizes/font_size = 10
+text = "Vestíbulo"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Banquillo" type="Node2D" parent="Fondo"]
+
+[node name="Asiento" type="ColorRect" parent="Fondo/Banquillo"]
+mouse_filter = 2
+offset_left = 230.0
+offset_top = 292.0
+offset_right = 350.0
+offset_bottom = 298.0
+color = Color(0.2, 0.35, 0.7, 1)
+
+[node name="PataIzq" type="ColorRect" parent="Fondo/Banquillo"]
+mouse_filter = 2
+offset_left = 236.0
+offset_top = 298.0
+offset_right = 240.0
+offset_bottom = 320.0
+color = Color(0.15, 0.15, 0.2, 1)
+
+[node name="PataDer" type="ColorRect" parent="Fondo/Banquillo"]
+mouse_filter = 2
+offset_left = 340.0
+offset_top = 298.0
+offset_right = 344.0
+offset_bottom = 320.0
+color = Color(0.15, 0.15, 0.2, 1)
+
+[node name="Etiqueta" type="Label" parent="Fondo/Banquillo"]
+offset_left = 230.0
+offset_top = 274.0
+offset_right = 350.0
+offset_bottom = 290.0
+theme_override_font_sizes/font_size = 10
+text = "Banquillo"
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [node name="Marcador" type="ColorRect" parent="Fondo"]
 mouse_filter = 2
-offset_left = 200.0
+offset_left = 560.0
 offset_top = 16.0
-offset_right = 360.0
+offset_right = 720.0
 offset_bottom = 64.0
 color = Color(0.08, 0.08, 0.1, 1)
 
@@ -74,11 +165,196 @@ text = "TIEMPO MUERTO"
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[node name="CentroPista" type="ColorRect" parent="Fondo"]
+mouse_filter = 2
+offset_left = 610.0
+offset_top = 320.0
+offset_right = 670.0
+offset_bottom = 323.0
+color = Color(1, 1, 1, 1)
+
+[node name="Etiqueta" type="Label" parent="Fondo/CentroPista"]
+offset_left = -20.0
+offset_top = 6.0
+offset_right = 80.0
+offset_bottom = 20.0
+theme_override_colors/font_color = Color(0.35, 0.2, 0.1, 1)
+theme_override_font_sizes/font_size = 10
+text = "Centro"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Gradas" type="Node2D" parent="Fondo"]
+
+[node name="Escalon1" type="ColorRect" parent="Fondo/Gradas"]
+mouse_filter = 2
+offset_left = 820.0
+offset_top = 280.0
+offset_right = 980.0
+offset_bottom = 320.0
+color = Color(0.35, 0.38, 0.45, 1)
+
+[node name="Escalon2" type="ColorRect" parent="Fondo/Gradas"]
+mouse_filter = 2
+offset_left = 860.0
+offset_top = 240.0
+offset_right = 980.0
+offset_bottom = 280.0
+color = Color(0.32, 0.35, 0.42, 1)
+
+[node name="Escalon3" type="ColorRect" parent="Fondo/Gradas"]
+mouse_filter = 2
+offset_left = 900.0
+offset_top = 200.0
+offset_right = 980.0
+offset_bottom = 240.0
+color = Color(0.29, 0.32, 0.39, 1)
+
+[node name="Etiqueta" type="Label" parent="Fondo/Gradas"]
+offset_left = 820.0
+offset_top = 182.0
+offset_right = 980.0
+offset_bottom = 198.0
+theme_override_font_sizes/font_size = 10
+text = "Gradas"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Verja" type="Node2D" parent="Fondo"]
+
+[node name="Travesano" type="ColorRect" parent="Fondo/Verja"]
+mouse_filter = 2
+offset_left = 810.0
+offset_top = 230.0
+offset_right = 990.0
+offset_bottom = 233.0
+color = Color(0.15, 0.15, 0.17, 1)
+
+[node name="Barrote1" type="ColorRect" parent="Fondo/Verja"]
+mouse_filter = 2
+offset_left = 812.0
+offset_top = 230.0
+offset_right = 814.0
+offset_bottom = 320.0
+color = Color(0.15, 0.15, 0.17, 1)
+
+[node name="Barrote2" type="ColorRect" parent="Fondo/Verja"]
+mouse_filter = 2
+offset_left = 826.0
+offset_top = 230.0
+offset_right = 828.0
+offset_bottom = 320.0
+color = Color(0.15, 0.15, 0.17, 1)
+
+[node name="Barrote3" type="ColorRect" parent="Fondo/Verja"]
+mouse_filter = 2
+offset_left = 840.0
+offset_top = 230.0
+offset_right = 842.0
+offset_bottom = 320.0
+color = Color(0.15, 0.15, 0.17, 1)
+
+[node name="Barrote4" type="ColorRect" parent="Fondo/Verja"]
+mouse_filter = 2
+offset_left = 854.0
+offset_top = 230.0
+offset_right = 856.0
+offset_bottom = 320.0
+color = Color(0.15, 0.15, 0.17, 1)
+
+[node name="Barrote5" type="ColorRect" parent="Fondo/Verja"]
+mouse_filter = 2
+offset_left = 868.0
+offset_top = 230.0
+offset_right = 870.0
+offset_bottom = 320.0
+color = Color(0.15, 0.15, 0.17, 1)
+
+[node name="Barrote6" type="ColorRect" parent="Fondo/Verja"]
+mouse_filter = 2
+offset_left = 882.0
+offset_top = 230.0
+offset_right = 884.0
+offset_bottom = 320.0
+color = Color(0.15, 0.15, 0.17, 1)
+
+[node name="Barrote7" type="ColorRect" parent="Fondo/Verja"]
+mouse_filter = 2
+offset_left = 896.0
+offset_top = 230.0
+offset_right = 898.0
+offset_bottom = 320.0
+color = Color(0.15, 0.15, 0.17, 1)
+
+[node name="Barrote8" type="ColorRect" parent="Fondo/Verja"]
+mouse_filter = 2
+offset_left = 910.0
+offset_top = 230.0
+offset_right = 912.0
+offset_bottom = 320.0
+color = Color(0.15, 0.15, 0.17, 1)
+
+[node name="Barrote9" type="ColorRect" parent="Fondo/Verja"]
+mouse_filter = 2
+offset_left = 924.0
+offset_top = 230.0
+offset_right = 926.0
+offset_bottom = 320.0
+color = Color(0.15, 0.15, 0.17, 1)
+
+[node name="Barrote10" type="ColorRect" parent="Fondo/Verja"]
+mouse_filter = 2
+offset_left = 938.0
+offset_top = 230.0
+offset_right = 940.0
+offset_bottom = 320.0
+color = Color(0.15, 0.15, 0.17, 1)
+
+[node name="Barrote11" type="ColorRect" parent="Fondo/Verja"]
+mouse_filter = 2
+offset_left = 952.0
+offset_top = 230.0
+offset_right = 954.0
+offset_bottom = 320.0
+color = Color(0.15, 0.15, 0.17, 1)
+
+[node name="Barrote12" type="ColorRect" parent="Fondo/Verja"]
+mouse_filter = 2
+offset_left = 966.0
+offset_top = 230.0
+offset_right = 968.0
+offset_bottom = 320.0
+color = Color(0.15, 0.15, 0.17, 1)
+
+[node name="Barrote13" type="ColorRect" parent="Fondo/Verja"]
+mouse_filter = 2
+offset_left = 980.0
+offset_top = 230.0
+offset_right = 982.0
+offset_bottom = 320.0
+color = Color(0.15, 0.15, 0.17, 1)
+
+[node name="CajaEngranajes" type="ColorRect" parent="Fondo"]
+mouse_filter = 2
+offset_left = 1060.0
+offset_top = 236.0
+offset_right = 1080.0
+offset_bottom = 256.0
+color = Color(0.3, 0.3, 0.32, 1)
+
+[node name="Agujero" type="ColorRect" parent="Fondo/CajaEngranajes"]
+mouse_filter = 2
+offset_left = 7.0
+offset_top = 7.0
+offset_right = 13.0
+offset_bottom = 13.0
+color = Color(0.1, 0.1, 0.1, 1)
+
 [node name="PuertaAlmacen" type="ColorRect" parent="Fondo"]
 mouse_filter = 2
-offset_left = 20.0
+offset_left = 1120.0
 offset_top = 220.0
-offset_right = 80.0
+offset_right = 1180.0
 offset_bottom = 320.0
 color = Color(0.4, 0.25, 0.15, 1)
 
@@ -100,241 +376,8 @@ text = "Almacén"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="CajaEngranajes" type="ColorRect" parent="Fondo"]
-mouse_filter = 2
-offset_left = 110.0
-offset_top = 236.0
-offset_right = 130.0
-offset_bottom = 256.0
-color = Color(0.3, 0.3, 0.32, 1)
-
-[node name="Agujero" type="ColorRect" parent="Fondo/CajaEngranajes"]
-mouse_filter = 2
-offset_left = 7.0
-offset_top = 7.0
-offset_right = 13.0
-offset_bottom = 13.0
-color = Color(0.1, 0.1, 0.1, 1)
-
-[node name="Banquillo" type="Node2D" parent="Fondo"]
-
-[node name="Asiento" type="ColorRect" parent="Fondo/Banquillo"]
-mouse_filter = 2
-offset_left = 160.0
-offset_top = 292.0
-offset_right = 280.0
-offset_bottom = 298.0
-color = Color(0.2, 0.35, 0.7, 1)
-
-[node name="PataIzq" type="ColorRect" parent="Fondo/Banquillo"]
-mouse_filter = 2
-offset_left = 166.0
-offset_top = 298.0
-offset_right = 170.0
-offset_bottom = 320.0
-color = Color(0.15, 0.15, 0.2, 1)
-
-[node name="PataDer" type="ColorRect" parent="Fondo/Banquillo"]
-mouse_filter = 2
-offset_left = 270.0
-offset_top = 298.0
-offset_right = 274.0
-offset_bottom = 320.0
-color = Color(0.15, 0.15, 0.2, 1)
-
-[node name="Etiqueta" type="Label" parent="Fondo/Banquillo"]
-offset_left = 160.0
-offset_top = 274.0
-offset_right = 280.0
-offset_bottom = 290.0
-theme_override_font_sizes/font_size = 10
-text = "Banquillo"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="CuboFregona" type="ColorRect" parent="Fondo"]
-mouse_filter = 2
-offset_left = 304.0
-offset_top = 296.0
-offset_right = 328.0
-offset_bottom = 320.0
-color = Color(0.85, 0.75, 0.1, 1)
-
-[node name="Agua" type="ColorRect" parent="Fondo/CuboFregona"]
-mouse_filter = 2
-offset_left = 2.0
-offset_top = 2.0
-offset_right = 22.0
-offset_bottom = 6.0
-color = Color(0.3, 0.55, 0.9, 1)
-
-[node name="Asa" type="Line2D" parent="Fondo/CuboFregona"]
-points = PackedVector2Array(0, 0, 4, -8, 20, -8, 24, 0)
-width = 1.0
-default_color = Color(0.2, 0.2, 0.2, 1)
-
-[node name="Etiqueta" type="Label" parent="Fondo/CuboFregona"]
-offset_left = -18.0
-offset_top = -26.0
-offset_right = 42.0
-offset_bottom = -12.0
-theme_override_font_sizes/font_size = 10
-text = "Cubo"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="Gradas" type="Node2D" parent="Fondo"]
-
-[node name="Escalon1" type="ColorRect" parent="Fondo/Gradas"]
-mouse_filter = 2
-offset_left = 380.0
-offset_top = 280.0
-offset_right = 540.0
-offset_bottom = 320.0
-color = Color(0.35, 0.38, 0.45, 1)
-
-[node name="Escalon2" type="ColorRect" parent="Fondo/Gradas"]
-mouse_filter = 2
-offset_left = 420.0
-offset_top = 240.0
-offset_right = 540.0
-offset_bottom = 280.0
-color = Color(0.32, 0.35, 0.42, 1)
-
-[node name="Escalon3" type="ColorRect" parent="Fondo/Gradas"]
-mouse_filter = 2
-offset_left = 460.0
-offset_top = 200.0
-offset_right = 540.0
-offset_bottom = 240.0
-color = Color(0.29, 0.32, 0.39, 1)
-
-[node name="Etiqueta" type="Label" parent="Fondo/Gradas"]
-offset_left = 380.0
-offset_top = 182.0
-offset_right = 540.0
-offset_bottom = 198.0
-theme_override_font_sizes/font_size = 10
-text = "Gradas"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="Verja" type="Node2D" parent="Fondo"]
-
-[node name="Travesano" type="ColorRect" parent="Fondo/Verja"]
-mouse_filter = 2
-offset_left = 370.0
-offset_top = 230.0
-offset_right = 550.0
-offset_bottom = 233.0
-color = Color(0.15, 0.15, 0.17, 1)
-
-[node name="Barrote1" type="ColorRect" parent="Fondo/Verja"]
-mouse_filter = 2
-offset_left = 372.0
-offset_top = 230.0
-offset_right = 374.0
-offset_bottom = 320.0
-color = Color(0.15, 0.15, 0.17, 1)
-
-[node name="Barrote2" type="ColorRect" parent="Fondo/Verja"]
-mouse_filter = 2
-offset_left = 386.0
-offset_top = 230.0
-offset_right = 388.0
-offset_bottom = 320.0
-color = Color(0.15, 0.15, 0.17, 1)
-
-[node name="Barrote3" type="ColorRect" parent="Fondo/Verja"]
-mouse_filter = 2
-offset_left = 400.0
-offset_top = 230.0
-offset_right = 402.0
-offset_bottom = 320.0
-color = Color(0.15, 0.15, 0.17, 1)
-
-[node name="Barrote4" type="ColorRect" parent="Fondo/Verja"]
-mouse_filter = 2
-offset_left = 414.0
-offset_top = 230.0
-offset_right = 416.0
-offset_bottom = 320.0
-color = Color(0.15, 0.15, 0.17, 1)
-
-[node name="Barrote5" type="ColorRect" parent="Fondo/Verja"]
-mouse_filter = 2
-offset_left = 428.0
-offset_top = 230.0
-offset_right = 430.0
-offset_bottom = 320.0
-color = Color(0.15, 0.15, 0.17, 1)
-
-[node name="Barrote6" type="ColorRect" parent="Fondo/Verja"]
-mouse_filter = 2
-offset_left = 442.0
-offset_top = 230.0
-offset_right = 444.0
-offset_bottom = 320.0
-color = Color(0.15, 0.15, 0.17, 1)
-
-[node name="Barrote7" type="ColorRect" parent="Fondo/Verja"]
-mouse_filter = 2
-offset_left = 456.0
-offset_top = 230.0
-offset_right = 458.0
-offset_bottom = 320.0
-color = Color(0.15, 0.15, 0.17, 1)
-
-[node name="Barrote8" type="ColorRect" parent="Fondo/Verja"]
-mouse_filter = 2
-offset_left = 470.0
-offset_top = 230.0
-offset_right = 472.0
-offset_bottom = 320.0
-color = Color(0.15, 0.15, 0.17, 1)
-
-[node name="Barrote9" type="ColorRect" parent="Fondo/Verja"]
-mouse_filter = 2
-offset_left = 484.0
-offset_top = 230.0
-offset_right = 486.0
-offset_bottom = 320.0
-color = Color(0.15, 0.15, 0.17, 1)
-
-[node name="Barrote10" type="ColorRect" parent="Fondo/Verja"]
-mouse_filter = 2
-offset_left = 498.0
-offset_top = 230.0
-offset_right = 500.0
-offset_bottom = 320.0
-color = Color(0.15, 0.15, 0.17, 1)
-
-[node name="Barrote11" type="ColorRect" parent="Fondo/Verja"]
-mouse_filter = 2
-offset_left = 512.0
-offset_top = 230.0
-offset_right = 514.0
-offset_bottom = 320.0
-color = Color(0.15, 0.15, 0.17, 1)
-
-[node name="Barrote12" type="ColorRect" parent="Fondo/Verja"]
-mouse_filter = 2
-offset_left = 526.0
-offset_top = 230.0
-offset_right = 528.0
-offset_bottom = 320.0
-color = Color(0.15, 0.15, 0.17, 1)
-
-[node name="Barrote13" type="ColorRect" parent="Fondo/Verja"]
-mouse_filter = 2
-offset_left = 540.0
-offset_top = 230.0
-offset_right = 542.0
-offset_bottom = 320.0
-color = Color(0.15, 0.15, 0.17, 1)
-
 [node name="CanastaNorte" type="Node2D" parent="Fondo"]
-position = Vector2(570, 40)
+position = Vector2(1220, 40)
 
 [node name="Cable" type="Line2D" parent="Fondo/CanastaNorte"]
 points = PackedVector2Array(40, -40, 40, 0)
@@ -365,7 +408,7 @@ default_color = Color(1, 1, 1, 1)
 [node name="SueloFisico" type="StaticBody2D" parent="."]
 
 [node name="Colision" type="CollisionShape2D" parent="SueloFisico"]
-position = Vector2(320, 340)
+position = Vector2(640, 340)
 shape = SubResource("RectangleShape2D_suelo")
 
 [node name="Limites" type="StaticBody2D" parent="."]
@@ -375,8 +418,19 @@ position = Vector2(-10, 180)
 shape = SubResource("RectangleShape2D_limite")
 
 [node name="Derecho" type="CollisionShape2D" parent="Limites"]
-position = Vector2(650, 180)
+position = Vector2(1290, 180)
 shape = SubResource("RectangleShape2D_limite")
 
 [node name="Jugador" parent="." instance=ExtResource("1_jugador")]
-position = Vector2(140, 150)
+position = Vector2(180, 150)
+
+[node name="Camara" type="Camera2D" parent="Jugador"]
+limit_left = 0
+limit_top = 0
+limit_right = 1280
+limit_bottom = 360
+position_smoothing_enabled = true
+position_smoothing_speed = 6.0
+drag_horizontal_enabled = true
+drag_left_margin = 0.25
+drag_right_margin = 0.25
