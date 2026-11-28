@@ -2,6 +2,9 @@
 
 [ext_resource type="PackedScene" path="res://componentes/Jugador.tscn" id="1_jugador"]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_suelo"]
+size = Vector2(640, 40)
+
 [node name="Acto1" type="Node2D"]
 
 [node name="Fondo" type="Node2D" parent="."]
@@ -323,5 +326,11 @@ points = PackedVector2Array(12, 43, 16, 60, 32, 60, 36, 43)
 width = 1.0
 default_color = Color(1, 1, 1, 1)
 
+[node name="SueloFisico" type="StaticBody2D" parent="."]
+
+[node name="Colision" type="CollisionShape2D" parent="SueloFisico"]
+position = Vector2(320, 340)
+shape = SubResource("RectangleShape2D_suelo")
+
 [node name="Jugador" parent="." instance=ExtResource("1_jugador")]
-position = Vector2(140, 320)
+position = Vector2(140, 150)
