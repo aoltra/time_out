@@ -412,7 +412,7 @@ default_color = Color(1, 1, 1, 1)
 [node name="Objetos" type="Node2D" parent="."]
 
 [node name="MochilaBase" parent="Objetos" instance=ExtResource("2_objeto")]
-position = Vector2(300, 292)
+position = Vector2(336, 292)
 nombre = "Mochila del base"
 texto_inspeccion = "La mochila del base. Huele a bocadillo de tortilla y a calcetín."
 item_que_da = "chicle"

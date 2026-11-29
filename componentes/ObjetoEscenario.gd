@@ -24,9 +24,14 @@ extends Area2D
 ## Píxeles extra alrededor de la imagen que también cuentan como "tocar".
 ## Los objetos de 16 px son pequeños para un dedo: un margen lo pone más fácil.
 @export var margen_toque: float = 4.0
+## Cuánto se ilumina el objeto al pasar el ratón por encima (1 = nada).
+@export var brillo_resaltado: float = 1.4
 
 
 func _ready() -> void:
+	# Etiqueta con el nombre, oculta hasta que el ratón pase por encima.
+	$Nombre.text = nombre
+
 	$Sprite.texture = textura
 	if textura != null:
 		var tamano: Vector2 = textura.get_size()
@@ -37,10 +42,30 @@ func _ready() -> void:
 		forma.size = tamano + Vector2(margen_toque, margen_toque) * 2.0
 		$Colision.shape = forma
 		$Colision.position.y = -tamano.y / 2.0
+		# La etiqueta del nombre, justo encima de la imagen.
+		$Nombre.position.y = -tamano.y - 16.0
 
 	# Conectamos la señal "input_event" del Area2D con nuestra función.
 	# Godot la emite cuando el ratón (o un dedo) hace algo sobre la forma de colisión.
 	input_event.connect(_on_input_event)
+	# Y estas dos, cuando el ratón entra en la zona o sale de ella.
+	mouse_entered.connect(_on_mouse_entered)
+	mouse_exited.connect(_on_mouse_exited)
+
+
+## El ratón entra: iluminamos el objeto, enseñamos su nombre y ponemos la "manita".
+## (En pantallas táctiles no existe "pasar por encima": esto es solo una ayuda en PC.)
+func _on_mouse_entered() -> void:
+	$Sprite.modulate = Color(brillo_resaltado, brillo_resaltado, brillo_resaltado)
+	$Nombre.visible = true
+	Input.set_default_cursor_shape(Input.CURSOR_POINTING_HAND)
+
+
+## El ratón sale: todo vuelve a la normalidad.
+func _on_mouse_exited() -> void:
+	$Sprite.modulate = Color.WHITE
+	$Nombre.visible = false
+	Input.set_default_cursor_shape(Input.CURSOR_ARROW)
 
 
 func _on_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:

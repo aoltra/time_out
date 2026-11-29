@@ -8,3 +8,18 @@ script = ExtResource("1_script")
 [node name="Sprite" type="Sprite2D" parent="."]
 
 [node name="Colision" type="CollisionShape2D" parent="."]
+
+[node name="Nombre" type="Label" parent="."]
+visible = false
+z_index = 10
+offset_left = -60.0
+offset_top = -30.0
+offset_right = 60.0
+offset_bottom = -18.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.094, 0.078, 0.145, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 10
+text = "Objeto"
+horizontal_alignment = 1
+vertical_alignment = 1
