@@ -3,9 +3,24 @@ extends Area2D
 ## El origen (0, 0) es la BASE del objeto, igual que los pies del jugador:
 ## así se coloca "apoyado" en el suelo o en un mueble poniendo su position ahí.
 
+## Nombre que verá el jugador (por ejemplo, al pasar el ratón por encima).
+@export var nombre: String = "Objeto"
+
+@export_group("Textos")
+## Comentario gracioso al inspeccionarlo con la lupa o el clic derecho.
+@export_multiline var texto_inspeccion: String = ""
+## Lo que dice el personaje si lo toca pero NO puede cogerlo ni usarlo todavía.
+## Si está vacío y no da ningún ítem, tocarlo no hace nada especial.
+@export_multiline var texto_no_puedo: String = ""
+
+@export_group("Inventario")
+## Identificador del ítem que se consigue al tocarlo (por ejemplo "chicle").
+## Vacío = no se puede coger. En la fase 4 esto pasará a ser un ItemData.
+@export var item_que_da: String = ""
+
+@export_group("Aspecto")
 ## Imagen del objeto. La zona que se puede tocar se ajusta sola a su tamaño.
 @export var textura: Texture2D
-
 ## Píxeles extra alrededor de la imagen que también cuentan como "tocar".
 ## Los objetos de 16 px son pequeños para un dedo: un margen lo pone más fácil.
 @export var margen_toque: float = 4.0
@@ -32,4 +47,15 @@ func _on_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> voi
 	if event is InputEventMouseButton \
 			and event.button_index == MOUSE_BUTTON_LEFT \
 			and event.pressed:
-		print("Has tocado: ", name)
+		_describir()
+
+
+## De momento solo escribe en la consola lo que PASARÍA. En los próximos pasos
+## esto se convertirá en caminar hasta el objeto, bocadillos e inventario.
+func _describir() -> void:
+	print("--- Has tocado: %s ---" % nombre)
+	if item_que_da != "":
+		print("  Lo coges: %s" % item_que_da)
+	elif texto_no_puedo != "":
+		print("  \"%s\"" % texto_no_puedo)
+	print("  (Lupa) \"%s\"" % texto_inspeccion)

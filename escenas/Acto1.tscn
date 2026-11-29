@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" path="res://componentes/ObjetoEscenario.tscn" id="2_objeto"]
 [ext_resource type="Texture2D" path="res://arte/objetos/silbato.png" id="3_silbato"]
 [ext_resource type="Texture2D" path="res://arte/objetos/mochila.png" id="4_mochila"]
+[ext_resource type="Texture2D" path="res://arte/objetos/manivela.png" id="5_manivela"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_suelo"]
 size = Vector2(1280, 40)
@@ -412,11 +413,24 @@ default_color = Color(1, 1, 1, 1)
 
 [node name="MochilaBase" parent="Objetos" instance=ExtResource("2_objeto")]
 position = Vector2(300, 292)
+nombre = "Mochila del base"
+texto_inspeccion = "La mochila del base. Huele a bocadillo de tortilla y a calcetín."
+item_que_da = "chicle"
 textura = ExtResource("4_mochila")
 
 [node name="Silbato" parent="Objetos" instance=ExtResource("2_objeto")]
 position = Vector2(640, 320)
+nombre = "Silbato dorado"
+texto_inspeccion = "El silbato dorado del míster. Brilla tanto que deslumbra."
+item_que_da = "silbato"
 textura = ExtResource("3_silbato")
+
+[node name="Manivela" parent="Objetos" instance=ExtResource("2_objeto")]
+position = Vector2(900, 320)
+nombre = "Manivela"
+texto_inspeccion = "Una manivela. Parece de la caja de engranajes de la canasta."
+texto_no_puedo = "Está demasiado lejos. Mi brazo no es de goma."
+textura = ExtResource("5_manivela")
 
 [node name="SueloFisico" type="StaticBody2D" parent="."]
 
