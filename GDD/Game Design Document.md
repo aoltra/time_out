@@ -42,7 +42,7 @@ Para evitar la frustración de los menús de verbos clásicos, el juego utiliza 
 | **Clic derecho / botón "Lupa"** | Inspeccionar: bocadillo con un comentario gracioso, sin moverse. |
 
 * **Activadores al pasar (estilo *Pyjamarama*):** Algunas zonas reaccionan cuando el **personaje** (no el ratón) pasa por encima: pisar un charco, una baldosa que suena, el empuje del ventilador.
-* **Teclado opcional en PC:** ← → para caminar, ↑ / Espacio para saltar o interactuar.
+* **Teclado opcional en PC:** ← → o A D para caminar, ↑ / W / Espacio para saltar, E / Intro para interactuar.
 
 ### Momentos arcade
 
@@ -249,6 +249,12 @@ Para fomentar que los niños experimenten sin frustrarse, si combinan dos objeto
 * **Estética:** Pixel Art limpio y expresivo (resolución nativa **640×360**, escalado entero x2 o x3) con contornos oscuros para que los objetos interactivos destaquen claramente sobre el fondo.
 * **Vista:** Alzado puro (perfil). Los fondos se dibujan como escenarios laterales con el suelo de parqué visto de canto en la parte inferior; los personajes tienen su origen en los pies. Los escenarios anchos se dibujan a 1280 o 1920 px de ancho manteniendo los 360 px de alto.
 * **Volumen de producción:** 24 fondos. Para abarcarlo se reutilizan piezas (tiles de pared, suelo, puertas, taquillas) entre escenarios del mismo tipo.
+* **Paleta:** *Endesga 32* + 4 verdes del club (C.B. Teodoro Llorente Abastos) = **36 colores**. Archivos en `arte/paleta/` (`tiempo_muerto.gpl` para Aseprite/LibreSprite/Pixelorama/GIMP, `.hex` y `.png`). Reglas:
+  * **Contorno** `#181425` (casi negro azulado), nunca negro puro.
+  * **Fondos apagados** (grises azulados, maderas) y **objetos interactivos saturados**, para que se distinga qué se puede tocar.
+  * **Rampas de 3–4 tonos** por material (madera del parqué, pared, metal, piel…).
+  * **Colores reservados:** verdes del club solo para jugadores, equipación y elementos del club; rojo `#e43b44` para El Señor Bocina y sus trampas; dorado `#feae34` para objetos clave (silbato, llave dorada).
+  * **6–7 tonos de piel** disponibles para que los 15 niños puedan reconocerse.
 * **Sistema modular para los 15 jugadores (Ahorro de producción):** En lugar de dibujar 15 hojas de sprites completas, se diseña un **personaje base animado** (parado, caminando, cogiendo objeto, lanzando) dividido en 4 capas sincronizadas:
 1. Cuerpo y tono de piel.
 2. Equipación del club con una etiqueta dinámica (`Label`) o sprite superpuesto para el **dorsal (1–15)**.

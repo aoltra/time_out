@@ -36,17 +36,17 @@ Objetivo: un personaje con gravedad que camina con clic o teclado, salta, y una 
 - [x] **1.1 `Acto1.tscn` en alzado** (será la **Pista principal**): pared, parqué de canto (y = 320), marcador, almacén, caja de engranajes, banquillo, cubo, gradas con verja y canasta norte de perfil.
   - Aprendes: nodos 2D, coordenadas (Y hacia abajo), orden de dibujo, posiciones relativas al padre.
 - [x] **1.2 `Jugador.tscn`**: `CharacterBody2D` con el origen en los pies, `Visual` separado de la `Colision`.
-- [ ] **1.3 Suelo físico y gravedad**: un `StaticBody2D` para el suelo; el jugador cae y se apoya en él.
+- [x] **1.3 Suelo físico y gravedad**: un `StaticBody2D` para el suelo; el jugador cae y se apoya en él.
   - Aprendes: tu primer script GDScript, `_physics_process`, `velocity`, `move_and_slide()`, `is_on_floor()`.
   - ✅ Hecho cuando: si colocas al jugador en el aire, cae y se queda de pie sobre el parqué.
-- [ ] **1.4 Caminar hasta la X del clic**: el jugador va hacia el punto pulsado (solo en horizontal) y se para al llegar.
+- [x] **1.4 Caminar hasta la X del clic**: el jugador va hacia el punto pulsado (solo en horizontal) y se para al llegar.
   - Aprendes: `_unhandled_input`, eventos de ratón, comparar posiciones.
-- [ ] **1.5 Input Map y teclado**: crear las acciones `izquierda`, `derecha`, `saltar`, `accion`; caminar con ← →. Si pulsas una tecla, se cancela el destino del clic.
+- [x] **1.5 Input Map y teclado**: crear las acciones `izquierda`, `derecha`, `saltar`, `accion`; caminar con ← →. Si pulsas una tecla, se cancela el destino del clic.
   - Aprendes: *Project Settings → Input Map*, `Input.get_axis()`.
-- [ ] **1.6 Saltar** con `saltar` (↑ / Espacio), solo si está en el suelo.
+- [x] **1.6 Saltar** con `saltar` (↑ / Espacio), solo si está en el suelo.
   - Aprendes: impulso vertical, gravedad, ajustar la "sensación" del salto con `@export`.
-- [ ] **1.7 Voltear `Visual`** según la dirección y **límites del escenario** (paredes invisibles izquierda y derecha).
-- [ ] **1.8 Escenario ancho y cámara**: ampliar la pista a **1280 px** (2 pantallas) y añadir una `Camera2D` que siga al jugador, con límites (`limit_left`, `limit_right`) y suavizado. El clic debe seguir funcionando con la cámara desplazada.
+- [x] **1.7 Voltear `Visual`** según la dirección y **límites del escenario** (paredes invisibles izquierda y derecha).
+- [x] **1.8 Escenario ancho y cámara**: ampliar la pista a **1280 px** (2 pantallas) y añadir una `Camera2D` que siga al jugador, con límites (`limit_left`, `limit_right`) y suavizado. El clic debe seguir funcionando con la cámara desplazada.
   - Aprendes: `Camera2D`, coordenadas de pantalla vs. coordenadas del mundo (`get_global_mouse_position()`).
   - ✅ Hecho cuando: recorres la pista de 1280 px con ratón o teclado, la cámara te acompaña y se para en los bordes.
 
@@ -56,22 +56,22 @@ Objetivo: un personaje con gravedad que camina con clic o teclado, salta, y una 
 
 Objetivo: tocar cosas y que el juego responda.
 
-- [ ] **2.1 `ObjetoEscenario.tscn`** (`Area2D` + `CollisionShape2D` + sprite) que detecta clic (`input_event`).
+- [x] **2.1 `ObjetoEscenario.tscn`** (`Area2D` + `CollisionShape2D` + sprite) que detecta clic (`input_event`).
   - Aprendes: `Area2D`, señales.
-- [ ] **2.2 Variables `@export`**: `nombre`, `texto_inspeccion`, `item_que_da`, `texto_no_puedo`. Cada objeto se configura en el Inspector.
+- [x] **2.2 Variables `@export`**: `nombre`, `texto_inspeccion`, `item_que_da`, `texto_no_puedo`. Cada objeto se configura en el Inspector.
   - Aprendes: `@export`, escenas reutilizables.
-- [ ] **2.3 Resaltado al pasar el ratón** y nombre del objeto (ayuda solo para PC: en móvil no hay *hover*).
-- [ ] **2.4 "Caminar y luego actuar"**: al tocar un objeto, el jugador camina hasta él y *después* se ejecuta su acción obvia.
+- [x] **2.3 Resaltado al pasar el ratón** y nombre del objeto (ayuda solo para PC: en móvil no hay *hover*).
+- [x] **2.4 "Caminar y luego actuar"**: al tocar un objeto, el jugador camina hasta él y *después* se ejecuta su acción obvia.
   - Aprendes: señales personalizadas, `await`.
   - ✅ Hecho cuando: tocas la mochila del banquillo, el jugador va y se imprime "Has llegado a la mochila".
-- [ ] **2.5 `ZonaActivadora.tscn`**: un charco que reacciona cuando el **jugador** lo pisa (`body_entered`).
+- [x] **2.5 `ZonaActivadora.tscn`**: un charco que reacciona cuando el **jugador** lo pisa (`body_entered`).
   - Aprendes: detectar cuerpos con `Area2D`, capas y máscaras de colisión.
 
 ---
 
 ## Fase 3 — Bocadillos de texto / inspección
 
-- [ ] **3.1 `DialogBox.tscn`** (`CanvasLayer` + `PanelContainer` + `Label`) que muestra un texto y se cierra con un toque.
+- [x] **3.1 `DialogBox.tscn`** (`CanvasLayer` + `PanelContainer` + `Label`) que muestra un texto y se cierra con un toque.
   - Aprendes: nodos `Control`, UI, `CanvasLayer` (la UI no se mueve con la cámara).
 - [ ] **3.2 Clic derecho = inspeccionar** (el jugador no camina).
 - [ ] **3.3 Botón "Lupa"** en pantalla para móvil.
