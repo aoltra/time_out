@@ -5,6 +5,8 @@
 [ext_resource type="Texture2D" path="res://arte/objetos/silbato.png" id="3_silbato"]
 [ext_resource type="Texture2D" path="res://arte/objetos/mochila.png" id="4_mochila"]
 [ext_resource type="Texture2D" path="res://arte/objetos/manivela.png" id="5_manivela"]
+[ext_resource type="PackedScene" path="res://componentes/ZonaActivadora.tscn" id="6_zona"]
+[ext_resource type="Texture2D" path="res://arte/objetos/charco.png" id="7_charco"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_suelo"]
 size = Vector2(1280, 40)
@@ -431,6 +433,13 @@ nombre = "Manivela"
 texto_inspeccion = "Una manivela. Parece de la caja de engranajes de la canasta."
 texto_no_puedo = "Está demasiado lejos. Mi brazo no es de goma."
 textura = ExtResource("5_manivela")
+
+[node name="Zonas" type="Node2D" parent="."]
+
+[node name="Charco" parent="Zonas" instance=ExtResource("6_zona")]
+position = Vector2(480, 322)
+texto_al_entrar = "¡Cuidado, que resbala! Alguien ha fregado y no ha puesto el cartel."
+textura = ExtResource("7_charco")
 
 [node name="SueloFisico" type="StaticBody2D" parent="."]
 

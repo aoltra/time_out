@@ -26,6 +26,8 @@ extends Area2D
 @export var margen_toque: float = 4.0
 ## Cuánto se ilumina el objeto al pasar el ratón por encima (1 = nada).
 @export var brillo_resaltado: float = 1.4
+## A qué distancia del objeto se coloca el jugador para usarlo (al lado, no encima).
+@export var distancia_uso: float = 14.0
 
 
 func _ready() -> void:
@@ -72,7 +74,31 @@ func _on_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> voi
 	if event is InputEventMouseButton \
 			and event.button_index == MOUSE_BUTTON_LEFT \
 			and event.pressed:
+		_ir_y_actuar()
+
+
+## Pide al jugador que venga hasta el objeto y, SOLO si llega, actúa.
+func _ir_y_actuar() -> void:
+	# Buscamos al jugador por su grupo: así el objeto no necesita saber
+	# dónde está en el árbol de la escena.
+	var jugador := get_tree().get_first_node_in_group("jugador")
+	if jugador == null:
+		return
+
+	# El jugador se para al lado del objeto, en el lado por el que viene.
+	var lado: float = signf(jugador.global_position.x - global_position.x)
+	if lado == 0.0:
+		lado = -1.0
+	jugador.caminar_hasta(global_position.x + lado * distancia_uso)
+
+	# "await" pausa ESTA función (no el juego) hasta que el jugador emita la señal.
+	# Mientras tanto todo sigue: el jugador camina, la cámara se mueve...
+	var llegado: bool = await jugador.destino_terminado
+	if llegado:
+		print("Has llegado a: %s" % nombre)
 		_describir()
+	else:
+		print("(Viaje a %s cancelado)" % nombre)
 
 
 ## De momento solo escribe en la consola lo que PASARÍA. En los próximos pasos

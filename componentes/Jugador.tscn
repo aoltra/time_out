@@ -5,7 +5,8 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_pies"]
 size = Vector2(16, 6)
 
-[node name="Jugador" type="CharacterBody2D"]
+[node name="Jugador" type="CharacterBody2D" groups=["jugador"]]
+collision_layer = 2
 script = ExtResource("1_script")
 
 [node name="Visual" type="Node2D" parent="."]

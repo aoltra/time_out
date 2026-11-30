@@ -3,6 +3,8 @@
 [ext_resource type="Script" path="res://componentes/ObjetoEscenario.gd" id="1_script"]
 
 [node name="ObjetoEscenario" type="Area2D"]
+collision_layer = 4
+collision_mask = 0
 script = ExtResource("1_script")
 
 [node name="Sprite" type="Sprite2D" parent="."]
