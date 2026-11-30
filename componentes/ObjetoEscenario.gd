@@ -101,12 +101,19 @@ func _ir_y_actuar() -> void:
 		print("(Viaje a %s cancelado)" % nombre)
 
 
-## De momento solo escribe en la consola lo que PASARÍA. En los próximos pasos
-## esto se convertirá en caminar hasta el objeto, bocadillos e inventario.
+## La "acción obvia" del objeto, contada en un bocadillo.
+## (Coger de verdad llegará en la fase 4, con el inventario.)
 func _describir() -> void:
-	print("--- Has tocado: %s ---" % nombre)
+	var texto := ""
 	if item_que_da != "":
-		print("  Lo coges: %s" % item_que_da)
+		texto = "Te llevas: %s." % item_que_da
 	elif texto_no_puedo != "":
-		print("  \"%s\"" % texto_no_puedo)
-	print("  (Lupa) \"%s\"" % texto_inspeccion)
+		texto = texto_no_puedo
+	if texto == "":
+		return  # Nada que decir: tocarlo no hace nada especial.
+
+	var dialogo := get_tree().get_first_node_in_group("dialogo")
+	if dialogo == null:
+		print(texto)  # Escena sin bocadillo (por ejemplo, una de pruebas).
+		return
+	dialogo.mostrar(texto)

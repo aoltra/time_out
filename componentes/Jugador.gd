@@ -25,6 +25,9 @@ signal destino_terminado(llegado: bool)
 var destino_x: float = 0.0
 # ¿Estamos caminando hacia un destino?
 var tiene_destino: bool = false
+## Si es true, el jugador no hace caso a los controles (bocadillo abierto,
+## escenas animadas…). La gravedad sigue funcionando.
+var bloqueado: bool = false
 
 
 ## Empieza a caminar hacia la X indicada. La usan el clic en el suelo y los
@@ -43,6 +46,8 @@ func _terminar_destino(llegado: bool) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if bloqueado:
+		return
 	# Solo nos interesa el botón izquierdo del ratón en el momento de pulsarlo.
 	# (Con "Emulate Mouse From Touch", un toque con el dedo llega como esto mismo.)
 	if event is InputEventMouseButton \
@@ -60,15 +65,18 @@ func _physics_process(delta: float) -> void:
 
 	# Salto: solo en el instante de pulsar ("just_pressed") y solo si pisamos suelo.
 	# En Godot la Y crece hacia abajo, así que "hacia arriba" es velocidad NEGATIVA.
-	if Input.is_action_just_pressed("saltar") and is_on_floor():
+	if Input.is_action_just_pressed("saltar") and is_on_floor() and not bloqueado:
 		velocity.y = -fuerza_salto
 
 	# Teclado: get_axis() devuelve -1 (izquierda), 1 (derecha) o 0 (ninguna o las dos).
 	# No sabe qué teclas son: eso se decide en el Input Map.
 	var direccion_teclado: float = Input.get_axis("izquierda", "derecha")
 
-	# Movimiento horizontal. El teclado tiene prioridad sobre el clic.
-	if direccion_teclado != 0.0:
+	# Movimiento horizontal. Bloqueado: quietos. Si no, el teclado tiene
+	# prioridad sobre el clic.
+	if bloqueado:
+		velocity.x = 0.0
+	elif direccion_teclado != 0.0:
 		_terminar_destino(false)  # Usar el teclado cancela el destino del clic.
 		velocity.x = direccion_teclado * velocidad
 	elif tiene_destino:
