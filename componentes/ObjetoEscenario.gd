@@ -71,10 +71,15 @@ func _on_mouse_exited() -> void:
 
 
 func _on_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
-	if event is InputEventMouseButton \
-			and event.button_index == MOUSE_BUTTON_LEFT \
-			and event.pressed:
-		_ir_y_actuar()
+	if not (event is InputEventMouseButton and event.pressed):
+		return
+	# Clic izquierdo (o toque): ir y hacer la acción obvia.
+	# Clic derecho: inspeccionar desde donde estamos, sin caminar.
+	match event.button_index:
+		MOUSE_BUTTON_LEFT:
+			_ir_y_actuar()
+		MOUSE_BUTTON_RIGHT:
+			inspeccionar()
 
 
 ## Pide al jugador que venga hasta el objeto y, SOLO si llega, actúa.
@@ -101,6 +106,19 @@ func _ir_y_actuar() -> void:
 		print("(Viaje a %s cancelado)" % nombre)
 
 
+## Mirar el objeto con la lupa: el jugador se gira hacia él (sin moverse)
+## y comenta lo que ve. Es pública (sin "_") porque el botón Lupa la usará.
+func inspeccionar() -> void:
+	var jugador := get_tree().get_first_node_in_group("jugador")
+	if jugador != null:
+		jugador.mirar_hacia(global_position.x)
+
+	var texto := texto_inspeccion
+	if texto == "":
+		texto = "%s. Nada que destacar." % nombre
+	_decir(texto)
+
+
 ## La "acción obvia" del objeto, contada en un bocadillo.
 ## (Coger de verdad llegará en la fase 4, con el inventario.)
 func _describir() -> void:
@@ -111,7 +129,11 @@ func _describir() -> void:
 		texto = texto_no_puedo
 	if texto == "":
 		return  # Nada que decir: tocarlo no hace nada especial.
+	_decir(texto)
 
+
+## Muestra un texto en el bocadillo (o en la consola si la escena no tiene).
+func _decir(texto: String) -> void:
 	var dialogo := get_tree().get_first_node_in_group("dialogo")
 	if dialogo == null:
 		print(texto)  # Escena sin bocadillo (por ejemplo, una de pruebas).

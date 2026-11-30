@@ -105,6 +105,15 @@ func _physics_process(delta: float) -> void:
 		_terminar_destino(false)
 
 
+## Se gira para mirar hacia una X del mundo, sin moverse (por ejemplo, al
+## inspeccionar un objeto).
+func mirar_hacia(x: float) -> void:
+	if x > global_position.x:
+		$Visual.scale.x = 1.0
+	elif x < global_position.x:
+		$Visual.scale.x = -1.0
+
+
 func _mirar_hacia_donde_camina() -> void:
 	# Voltear = escalar el eje X por -1 (como un espejo).
 	# Solo cambiamos si nos movemos: parados, seguimos mirando al último lado.
