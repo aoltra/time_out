@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" path="res://componentes/ZonaActivadora.tscn" id="6_zona"]
 [ext_resource type="Texture2D" path="res://arte/objetos/charco.png" id="7_charco"]
 [ext_resource type="PackedScene" path="res://componentes/DialogBox.tscn" id="8_dialogo"]
+[ext_resource type="PackedScene" path="res://componentes/HUD.tscn" id="9_hud"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_suelo"]
 size = Vector2(1280, 40)
@@ -471,5 +472,7 @@ position_smoothing_speed = 6.0
 drag_horizontal_enabled = true
 drag_left_margin = 0.25
 drag_right_margin = 0.25
+
+[node name="HUD" parent="." instance=ExtResource("9_hud")]
 
 [node name="DialogBox" parent="." instance=ExtResource("8_dialogo")]
