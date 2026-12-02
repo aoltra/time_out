@@ -10,6 +10,12 @@ extends CanvasLayer
 ## Se emite cuando el jugador cierra el bocadillo.
 signal cerrado
 
+## Velocidad del efecto máquina de escribir. Cuanto más alto, más rápido.
+@export var letras_por_segundo: float = 40.0
+
+# El Tween que va destapando las letras (null si no hay ninguno).
+var _tween: Tween
+
 
 func _ready() -> void:
 	# Empieza escondido. CanvasLayer tiene su propio "visible" (show/hide).
@@ -18,17 +24,50 @@ func _ready() -> void:
 	$Bloqueador.gui_input.connect(_on_bloqueador_gui_input)
 
 
-## Enseña el bocadillo con un texto. Si ya había uno abierto, lo sustituye.
+## Enseña el bocadillo con un texto, letra a letra. Si ya había uno abierto,
+## lo sustituye.
 func mostrar(texto: String) -> void:
-	$Panel/Texto.text = texto
+	var etiqueta: Label = $Panel/Texto
+	etiqueta.text = texto
 	show()
 	_bloquear_jugador(true)
+
+	# Efecto máquina de escribir: visible_ratio va de 0 (ninguna letra) a 1 (todas).
+	# El Tween hace ese cambio poco a poco, él solo, durante "duracion" segundos.
+	_parar_escritura()
+	etiqueta.visible_ratio = 0.0
+	var duracion: float = texto.length() / letras_por_segundo
+	_tween = create_tween()
+	_tween.tween_property(etiqueta, "visible_ratio", 1.0, duracion)
+
+
+## ¿Se están escribiendo todavía las letras?
+func escribiendo() -> bool:
+	return _tween != null and _tween.is_running()
+
+
+## Un toque: si aún se está escribiendo, enseña todo el texto de golpe;
+## si ya estaba entero, cierra el bocadillo.
+func avanzar() -> void:
+	if escribiendo():
+		_parar_escritura()
+		$Panel/Texto.visible_ratio = 1.0
+	else:
+		cerrar()
+
+
+## Detiene el Tween (si lo hay). Un Tween parado con kill() ya no sirve: se tira.
+func _parar_escritura() -> void:
+	if _tween != null:
+		_tween.kill()
+		_tween = null
 
 
 ## Esconde el bocadillo y avisa a quien esté esperando.
 func cerrar() -> void:
 	if not visible:
 		return
+	_parar_escritura()
 	hide()
 	_bloquear_jugador(false)
 	cerrado.emit()
@@ -47,11 +86,11 @@ func _on_bloqueador_gui_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.pressed:
 		# "Este evento ya está usado": nadie más lo recibirá.
 		$Bloqueador.accept_event()
-		cerrar()
+		avanzar()
 
 
-## Con teclado también se cierra, con la acción "accion" (E / Intro).
+## Con teclado también se avanza, con la acción "accion" (E / Intro).
 func _unhandled_input(event: InputEvent) -> void:
 	if visible and event.is_action_pressed("accion"):
 		get_viewport().set_input_as_handled()
-		cerrar()
+		avanzar()
