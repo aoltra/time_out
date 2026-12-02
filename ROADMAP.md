@@ -73,9 +73,9 @@ Objetivo: tocar cosas y que el juego responda.
 
 - [x] **3.1 `DialogBox.tscn`** (`CanvasLayer` + `PanelContainer` + `Label`) que muestra un texto y se cierra con un toque.
   - Aprendes: nodos `Control`, UI, `CanvasLayer` (la UI no se mueve con la cámara).
-- [ ] **3.2 Clic derecho = inspeccionar** (el jugador no camina).
-- [ ] **3.3 Botón "Lupa"** en pantalla para móvil.
-- [ ] **3.4 Efecto máquina de escribir** (`visible_ratio` con `Tween`).
+- [x] **3.2 Clic derecho = inspeccionar** (el jugador no camina).
+- [x] **3.3 Botón "Lupa"** en pantalla para móvil.
+- [x] **3.4 Efecto máquina de escribir** (`visible_ratio` con `Tween`).
   - ✅ Hecho cuando: puedes inspeccionar 3 objetos de la pista con ratón y con el botón lupa.
 
 ---
