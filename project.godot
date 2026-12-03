@@ -15,6 +15,10 @@ config/description="Aventura gráfica episódica 2D point & click."
 run/main_scene="res://escenas/Acto1.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 
+[autoload]
+
+GameState="*res://autoload/GameState.gd"
+
 [display]
 
 window/size/viewport_width=640

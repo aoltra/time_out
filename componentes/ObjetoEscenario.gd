@@ -124,7 +124,11 @@ func inspeccionar() -> void:
 func _describir() -> void:
 	var texto := ""
 	if item_que_da != "":
-		texto = "Te llevas: %s." % item_que_da
+		# GameState es el autoload: se usa por su nombre desde cualquier sitio.
+		if GameState.anadir_item(item_que_da):
+			texto = "Te llevas: %s." % item_que_da
+		else:
+			texto = "Ya llevo %s en el bolsillo." % item_que_da
 	elif texto_no_puedo != "":
 		texto = texto_no_puedo
 	if texto == "":
