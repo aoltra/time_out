@@ -9,6 +9,8 @@
 [ext_resource type="Texture2D" path="res://arte/objetos/charco.png" id="7_charco"]
 [ext_resource type="PackedScene" path="res://componentes/DialogBox.tscn" id="8_dialogo"]
 [ext_resource type="PackedScene" path="res://componentes/HUD.tscn" id="9_hud"]
+[ext_resource type="Resource" path="res://datos/items/chicle.tres" id="10_chicle"]
+[ext_resource type="Resource" path="res://datos/items/silbato.tres" id="11_silbato"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_suelo"]
 size = Vector2(1280, 40)
@@ -419,14 +421,14 @@ default_color = Color(1, 1, 1, 1)
 position = Vector2(336, 292)
 nombre = "Mochila del base"
 texto_inspeccion = "La mochila del base. Huele a bocadillo de tortilla y a calcetín."
-item_que_da = "chicle"
+item_que_da = ExtResource("10_chicle")
 textura = ExtResource("4_mochila")
 
 [node name="Silbato" parent="Objetos" instance=ExtResource("2_objeto")]
 position = Vector2(640, 320)
 nombre = "Silbato dorado"
 texto_inspeccion = "El silbato dorado del míster. Brilla tanto que deslumbra."
-item_que_da = "silbato"
+item_que_da = ExtResource("11_silbato")
 textura = ExtResource("3_silbato")
 
 [node name="Manivela" parent="Objetos" instance=ExtResource("2_objeto")]

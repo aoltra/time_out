@@ -14,9 +14,9 @@ extends Area2D
 @export_multiline var texto_no_puedo: String = ""
 
 @export_group("Inventario")
-## Identificador del ítem que se consigue al tocarlo (por ejemplo "chicle").
-## Vacío = no se puede coger. En la fase 4 esto pasará a ser un ItemData.
-@export var item_que_da: String = ""
+## Ficha del ítem que se consigue al tocarlo (un .tres de datos/items/).
+## Vacío = no se puede coger.
+@export var item_que_da: ItemData
 
 @export_group("Aspecto")
 ## Imagen del objeto. La zona que se puede tocar se ajusta sola a su tamaño.
@@ -123,12 +123,12 @@ func inspeccionar() -> void:
 ## (Coger de verdad llegará en la fase 4, con el inventario.)
 func _describir() -> void:
 	var texto := ""
-	if item_que_da != "":
+	if item_que_da != null:
 		# GameState es el autoload: se usa por su nombre desde cualquier sitio.
 		if GameState.anadir_item(item_que_da):
-			texto = "Te llevas: %s." % item_que_da
+			texto = "Te llevas: %s." % item_que_da.nombre
 		else:
-			texto = "Ya llevo %s en el bolsillo." % item_que_da
+			texto = "Ya llevo el %s en el bolsillo." % item_que_da.nombre.to_lower()
 	elif texto_no_puedo != "":
 		texto = texto_no_puedo
 	if texto == "":

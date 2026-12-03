@@ -5,7 +5,7 @@ extends Node
 ## Es un AUTOLOAD: Godot lo crea al arrancar el juego, antes que cualquier escena,
 ## y lo cuelga de la raíz del árbol (/root/GameState). Al cambiar de escena se
 ## destruye la escena vieja, pero los autoloads siguen ahí con sus datos.
-## Desde cualquier script se usa por su nombre:  GameState.anadir_item("chicle")
+## Desde cualquier script se usa por su nombre:  GameState.tiene_item("chicle")
 ##
 ## Regla: nadie toca "inventario" ni "flags" directamente; se usan las funciones,
 ## para que siempre se emitan las señales.
@@ -16,9 +16,8 @@ signal inventario_cambiado
 ## Se emite al cambiar un flag. Por ejemplo, una puerta puede abrirse sola.
 signal flag_cambiado(nombre: String, valor: bool)
 
-## Identificadores de los ítems que llevas, en el orden en que los cogiste.
-## (En el paso 4.2 serán recursos ItemData en lugar de textos.)
-var inventario: Array[String] = []
+## Las fichas (ItemData) de los ítems que llevas, en el orden en que los cogiste.
+var inventario: Array[ItemData] = []
 
 ## Cosas que han pasado en la partida: "verja_abierta", "canasta_bajada"...
 ## Si un flag no está en el diccionario, se considera false.
@@ -28,25 +27,35 @@ var flags: Dictionary = {}
 # --- Inventario ---
 
 ## Añade un ítem. Devuelve false si ya lo tenías (no hay ítems repetidos).
-func anadir_item(id: String) -> bool:
-	if tiene_item(id):
+func anadir_item(item: ItemData) -> bool:
+	if item == null or tiene_item(item.id):
 		return false
-	inventario.append(id)
+	inventario.append(item)
 	inventario_cambiado.emit()
 	return true
 
 
 ## Gasta un ítem (por ejemplo, al usar la llave). Devuelve false si no lo tenías.
+## Se pide por id: quien gasta la llave sabe cómo se llama, no necesita la ficha.
 func quitar_item(id: String) -> bool:
-	if not tiene_item(id):
+	var item := buscar_item(id)
+	if item == null:
 		return false
-	inventario.erase(id)
+	inventario.erase(item)
 	inventario_cambiado.emit()
 	return true
 
 
 func tiene_item(id: String) -> bool:
-	return id in inventario
+	return buscar_item(id) != null
+
+
+## Devuelve la ficha del ítem con ese id si lo llevas, o null si no.
+func buscar_item(id: String) -> ItemData:
+	for item in inventario:
+		if item.id == id:
+			return item
+	return null
 
 
 # --- Flags ---
