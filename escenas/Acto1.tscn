@@ -422,6 +422,7 @@ position = Vector2(336, 292)
 nombre = "Mochila del base"
 texto_inspeccion = "La mochila del base. Huele a bocadillo de tortilla y a calcetín."
 item_que_da = ExtResource("10_chicle")
+desaparece_al_coger = false
 textura = ExtResource("4_mochila")
 
 [node name="Silbato" parent="Objetos" instance=ExtResource("2_objeto")]

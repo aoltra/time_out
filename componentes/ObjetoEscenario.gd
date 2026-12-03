@@ -17,6 +17,9 @@ extends Area2D
 ## Ficha del ítem que se consigue al tocarlo (un .tres de datos/items/).
 ## Vacío = no se puede coger.
 @export var item_que_da: ItemData
+## true: el objeto ES el ítem (el silbato) y desaparece al cogerlo.
+## false: el ítem estaba DENTRO (el chicle en la mochila) y el objeto se queda.
+@export var desaparece_al_coger: bool = true
 
 @export_group("Aspecto")
 ## Imagen del objeto. La zona que se puede tocar se ajusta sola a su tamaño.
@@ -122,18 +125,39 @@ func inspeccionar() -> void:
 ## La "acción obvia" del objeto, contada en un bocadillo.
 ## (Coger de verdad llegará en la fase 4, con el inventario.)
 func _describir() -> void:
-	var texto := ""
 	if item_que_da != null:
-		# GameState es el autoload: se usa por su nombre desde cualquier sitio.
-		if GameState.anadir_item(item_que_da):
-			texto = "Te llevas: %s." % item_que_da.nombre
-		else:
-			texto = "Ya llevo el %s en el bolsillo." % item_que_da.nombre.to_lower()
+		_recoger()
 	elif texto_no_puedo != "":
-		texto = texto_no_puedo
-	if texto == "":
-		return  # Nada que decir: tocarlo no hace nada especial.
-	_decir(texto)
+		_decir(texto_no_puedo)
+	# Si no da nada ni tiene texto, tocarlo no hace nada especial.
+
+
+## Mete el ítem en el inventario y el objeto desaparece del escenario.
+func _recoger() -> void:
+	# GameState es el autoload: se usa por su nombre desde cualquier sitio.
+	if not GameState.anadir_item(item_que_da):
+		# Ya lo cogimos antes y el objeto se quedó (la mochila).
+		_decir("Ya llevo el %s en el bolsillo." % item_que_da.nombre.to_lower())
+		return
+
+	_decir("Te llevas: %s." % item_que_da.nombre)
+	if not desaparece_al_coger:
+		return
+
+	# Que ya no se pueda tocar ni inspeccionar mientras desaparece: sin capa,
+	# ni el ratón ni la lupa lo encuentran. "set_deferred" porque estamos dentro
+	# de una señal de física (el jugador avisa desde su _physics_process).
+	set_deferred("collision_layer", 0)
+	$Nombre.visible = false
+	Input.set_default_cursor_shape(Input.CURSOR_ARROW)
+
+	# Pequeña animación: el objeto sube un poco y se desvanece a la vez.
+	var tween := create_tween()
+	tween.set_parallel(true)  # Las dos animaciones siguientes, A LA VEZ.
+	tween.tween_property($Sprite, "position:y", $Sprite.position.y - 12.0, 0.3)
+	tween.tween_property(self, "modulate:a", 0.0, 0.3)
+	# chain(): lo siguiente, DESPUÉS de las anteriores. Al terminar, se borra.
+	tween.chain().tween_callback(queue_free)
 
 
 ## Muestra un texto en el bocadillo (o en la consola si la escena no tiene).
