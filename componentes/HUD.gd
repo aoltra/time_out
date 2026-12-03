@@ -1,5 +1,5 @@
 extends CanvasLayer
-## Botones de la interfaz que están siempre en pantalla. De momento, la Lupa.
+## La interfaz que está siempre en pantalla: la barra de inventario y la Lupa.
 ##
 ## La Lupa es un MODO: se toca el botón (se queda encendido) y el SIGUIENTE
 ## toque inspecciona lo que haya debajo, en vez de caminar. Pensado para móvil,
@@ -12,6 +12,12 @@ const MASCARA_INTERACTIVOS: int = 4
 ## Lo que se dice al usar la lupa donde no hay nada.
 @export var texto_nada: String = "No veo nada interesante por ahí."
 
+@export_group("Inventario")
+## Recuadro de cada hueco de la barra de inventario.
+@export var estilo_hueco: StyleBox
+## Tamaño de cada hueco. Los iconos son de 16×16; el resto es margen.
+@export var tamano_hueco: Vector2 = Vector2(24, 24)
+
 
 func _ready() -> void:
 	$CapaLupa.hide()
@@ -19,6 +25,46 @@ func _ready() -> void:
 	$BotonLupa.toggled.connect(_on_boton_lupa_toggled)
 	$CapaLupa.gui_input.connect(_on_capa_lupa_gui_input)
 
+	# La barra no sabe CUÁNDO cambia el inventario: el GameState le avisa.
+	GameState.inventario_cambiado.connect(_redibujar_inventario)
+	# Y la dibujamos ya, por si al cargar la escena ya llevábamos cosas.
+	_redibujar_inventario()
+
+
+# --- Barra de inventario ---
+
+## Borra todos los huecos y vuelve a crear uno por cada ítem del inventario.
+## (Rehacerla entera es más sencillo que averiguar qué ha cambiado, y con
+## unos pocos ítems no se nota.)
+func _redibujar_inventario() -> void:
+	var huecos: HBoxContainer = $BarraInventario/Huecos
+	for hueco in huecos.get_children():
+		huecos.remove_child(hueco)  # Fuera del contenedor YA...
+		hueco.queue_free()          # ...y de la memoria al final del fotograma.
+	for item in GameState.inventario:
+		huecos.add_child(_crear_hueco(item))
+
+
+## Crea por código el nodo de un hueco: un recuadro con el icono dentro.
+##   Hueco (PanelContainer)
+##   └── Icono (TextureRect)
+func _crear_hueco(item: ItemData) -> Control:
+	var hueco := PanelContainer.new()
+	hueco.name = item.id
+	hueco.custom_minimum_size = tamano_hueco
+	# Que la barra no lo estire en vertical: centrado y de su tamaño mínimo.
+	hueco.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	hueco.add_theme_stylebox_override("panel", estilo_hueco)
+	hueco.tooltip_text = item.nombre  # En PC, al dejar el ratón encima.
+
+	var icono := TextureRect.new()
+	icono.texture = item.icono
+	icono.stretch_mode = TextureRect.STRETCH_KEEP_CENTERED  # 16×16, sin estirar.
+	hueco.add_child(icono)
+	return hueco
+
+
+# --- Lupa ---
 
 ## Con la lupa encendida, la CapaLupa tapa la pantalla y se queda los toques:
 ## ni el jugador camina ni los objetos hacen su acción obvia.

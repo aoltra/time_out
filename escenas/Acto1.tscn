@@ -11,6 +11,8 @@
 [ext_resource type="PackedScene" path="res://componentes/HUD.tscn" id="9_hud"]
 [ext_resource type="Resource" path="res://datos/items/chicle.tres" id="10_chicle"]
 [ext_resource type="Resource" path="res://datos/items/silbato.tres" id="11_silbato"]
+[ext_resource type="Resource" path="res://datos/items/toalla.tres" id="12_toalla"]
+[ext_resource type="Texture2D" path="res://arte/objetos/toalla.png" id="13_toalla"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_suelo"]
 size = Vector2(1280, 40)
@@ -424,6 +426,13 @@ texto_inspeccion = "La mochila del base. Huele a bocadillo de tortilla y a calce
 item_que_da = ExtResource("10_chicle")
 desaparece_al_coger = false
 textura = ExtResource("4_mochila")
+
+[node name="Toalla" parent="Objetos" instance=ExtResource("2_objeto")]
+position = Vector2(256, 292)
+nombre = "Toalla seca"
+texto_inspeccion = "Una toalla del club, doblada en el banquillo. Nadie se ha secado el sudor con ella. Todavía."
+item_que_da = ExtResource("12_toalla")
+textura = ExtResource("13_toalla")
 
 [node name="Silbato" parent="Objetos" instance=ExtResource("2_objeto")]
 position = Vector2(640, 320)

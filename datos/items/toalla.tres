@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://datos/ItemData.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://arte/objetos/toalla.png" id="2_icono"]
+
+[resource]
+script = ExtResource("1_script")
+id = "toalla"
+nombre = "Toalla seca"
+icono = ExtResource("2_icono")
+descripcion = "Una toalla del club, verde y suave. Seca como el desierto. Por ahora."
