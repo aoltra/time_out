@@ -61,7 +61,30 @@ func _crear_hueco(item: ItemData) -> Control:
 	icono.texture = item.icono
 	icono.stretch_mode = TextureRect.STRETCH_KEEP_CENTERED  # 16×16, sin estirar.
 	hueco.add_child(icono)
+
+	# Al tocar el hueco, inspeccionamos SU ítem. bind() "pega" el ítem a la
+	# llamada: la señal solo trae el evento, y bind añade el item detrás.
+	hueco.gui_input.connect(_on_hueco_gui_input.bind(item))
 	return hueco
+
+
+## Un toque (con cualquier botón, o con la lupa encendida) sobre un ítem de la
+## barra lo inspecciona. Arrastrarlo para usarlo llegará en la fase 6.
+func _on_hueco_gui_input(event: InputEvent, item: ItemData) -> void:
+	if event is InputEventMouseButton and event.pressed:
+		get_viewport().set_input_as_handled()
+		apagar_lupa()  # Si estaba encendida, ya ha cumplido.
+		inspeccionar_item(item)
+
+
+## Muestra la descripción de un ítem del inventario en el bocadillo.
+func inspeccionar_item(item: ItemData) -> void:
+	var texto := item.descripcion
+	if texto == "":
+		texto = "%s. Nada que destacar." % item.nombre
+	var dialogo := get_tree().get_first_node_in_group("dialogo")
+	if dialogo != null:
+		dialogo.mostrar(texto)
 
 
 # --- Lupa ---
