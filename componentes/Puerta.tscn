@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://componentes/ObjetoEscenario.tscn" id="1_base"]
+[ext_resource type="Script" path="res://componentes/Puerta.gd" id="2_script"]
+
+[node name="Puerta" instance=ExtResource("1_base")]
+script = ExtResource("2_script")
+nombre = "Puerta"
+distancia_uso = 0.0
+
+[node name="Visual" type="ColorRect" parent="."]
+visible = false
+show_behind_parent = true
+mouse_filter = 2
+offset_right = 60.0
+offset_bottom = 100.0
+
+[node name="Pomo" type="ColorRect" parent="Visual"]
+mouse_filter = 2
+offset_right = 6.0
+offset_bottom = 6.0
+color = Color(0.996, 0.682, 0.204, 1)

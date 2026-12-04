@@ -1,3 +1,4 @@
+class_name ObjetoEscenario
 extends Area2D
 ## Algo del escenario con lo que se puede interactuar (una mochila, el silbato…).
 ## El origen (0, 0) es la BASE del objeto, igual que los pies del jugador:
