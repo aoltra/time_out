@@ -12,7 +12,7 @@ config_version=5
 
 config/name="Tiempo Muerto"
 config/description="Aventura gráfica episódica 2D point & click."
-run/main_scene="res://escenas/Acto1.tscn"
+run/main_scene="res://escenas/acto1/PistaPrincipal.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 
 [autoload]

@@ -1,0 +1,490 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://componentes/Jugador.tscn" id="1_jugador"]
+[ext_resource type="PackedScene" path="res://componentes/ObjetoEscenario.tscn" id="2_objeto"]
+[ext_resource type="Texture2D" path="res://arte/objetos/silbato.png" id="3_silbato"]
+[ext_resource type="Texture2D" path="res://arte/objetos/mochila.png" id="4_mochila"]
+[ext_resource type="Texture2D" path="res://arte/objetos/manivela.png" id="5_manivela"]
+[ext_resource type="PackedScene" path="res://componentes/ZonaActivadora.tscn" id="6_zona"]
+[ext_resource type="Texture2D" path="res://arte/objetos/charco.png" id="7_charco"]
+[ext_resource type="PackedScene" path="res://componentes/DialogBox.tscn" id="8_dialogo"]
+[ext_resource type="PackedScene" path="res://componentes/HUD.tscn" id="9_hud"]
+[ext_resource type="Resource" path="res://datos/items/chicle.tres" id="10_chicle"]
+[ext_resource type="Resource" path="res://datos/items/silbato.tres" id="11_silbato"]
+[ext_resource type="Resource" path="res://datos/items/toalla.tres" id="12_toalla"]
+[ext_resource type="Texture2D" path="res://arte/objetos/toalla.png" id="13_toalla"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_suelo"]
+size = Vector2(1280, 40)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_limite"]
+size = Vector2(20, 400)
+
+[node name="PistaPrincipal" type="Node2D"]
+
+[node name="Fondo" type="Node2D" parent="."]
+
+[node name="Pared" type="ColorRect" parent="Fondo"]
+mouse_filter = 2
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 1280.0
+offset_bottom = 320.0
+color = Color(0.55, 0.62, 0.7, 1)
+
+[node name="Zocalo" type="ColorRect" parent="Fondo"]
+mouse_filter = 2
+offset_left = 0.0
+offset_top = 300.0
+offset_right = 1280.0
+offset_bottom = 320.0
+color = Color(0.45, 0.5, 0.58, 1)
+
+[node name="Suelo" type="ColorRect" parent="Fondo"]
+mouse_filter = 2
+offset_left = 0.0
+offset_top = 320.0
+offset_right = 1280.0
+offset_bottom = 360.0
+color = Color(0.8, 0.6, 0.38, 1)
+
+[node name="BordeSuelo" type="ColorRect" parent="Fondo"]
+mouse_filter = 2
+offset_left = 0.0
+offset_top = 320.0
+offset_right = 1280.0
+offset_bottom = 323.0
+color = Color(0.9, 0.72, 0.5, 1)
+
+[node name="CanastaSur" type="Node2D" parent="Fondo"]
+position = Vector2(20, 40)
+
+[node name="Cable" type="Line2D" parent="Fondo/CanastaSur"]
+points = PackedVector2Array(0, -40, 0, 0)
+width = 2.0
+default_color = Color(0.2, 0.2, 0.2, 1)
+
+[node name="Tablero" type="ColorRect" parent="Fondo/CanastaSur"]
+mouse_filter = 2
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 4.0
+offset_bottom = 50.0
+color = Color(0.95, 0.95, 0.95, 1)
+
+[node name="Aro" type="ColorRect" parent="Fondo/CanastaSur"]
+mouse_filter = 2
+offset_left = 4.0
+offset_top = 40.0
+offset_right = 28.0
+offset_bottom = 43.0
+color = Color(0.95, 0.45, 0.1, 1)
+
+[node name="Red" type="Line2D" parent="Fondo/CanastaSur"]
+points = PackedVector2Array(4, 43, 8, 60, 24, 60, 28, 43)
+width = 1.0
+default_color = Color(1, 1, 1, 1)
+
+[node name="PuertaVestibulo" type="ColorRect" parent="Fondo"]
+mouse_filter = 2
+offset_left = 90.0
+offset_top = 220.0
+offset_right = 150.0
+offset_bottom = 320.0
+color = Color(0.35, 0.45, 0.4, 1)
+
+[node name="Pomo" type="ColorRect" parent="Fondo/PuertaVestibulo"]
+mouse_filter = 2
+offset_left = 48.0
+offset_top = 50.0
+offset_right = 54.0
+offset_bottom = 56.0
+color = Color(0.85, 0.75, 0.2, 1)
+
+[node name="Etiqueta" type="Label" parent="Fondo/PuertaVestibulo"]
+offset_left = -10.0
+offset_top = -16.0
+offset_right = 70.0
+offset_bottom = -2.0
+theme_override_font_sizes/font_size = 10
+text = "Vestíbulo"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Banquillo" type="Node2D" parent="Fondo"]
+
+[node name="Asiento" type="ColorRect" parent="Fondo/Banquillo"]
+mouse_filter = 2
+offset_left = 230.0
+offset_top = 292.0
+offset_right = 350.0
+offset_bottom = 298.0
+color = Color(0.2, 0.35, 0.7, 1)
+
+[node name="PataIzq" type="ColorRect" parent="Fondo/Banquillo"]
+mouse_filter = 2
+offset_left = 236.0
+offset_top = 298.0
+offset_right = 240.0
+offset_bottom = 320.0
+color = Color(0.15, 0.15, 0.2, 1)
+
+[node name="PataDer" type="ColorRect" parent="Fondo/Banquillo"]
+mouse_filter = 2
+offset_left = 340.0
+offset_top = 298.0
+offset_right = 344.0
+offset_bottom = 320.0
+color = Color(0.15, 0.15, 0.2, 1)
+
+[node name="Etiqueta" type="Label" parent="Fondo/Banquillo"]
+offset_left = 230.0
+offset_top = 274.0
+offset_right = 350.0
+offset_bottom = 290.0
+theme_override_font_sizes/font_size = 10
+text = "Banquillo"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Marcador" type="ColorRect" parent="Fondo"]
+mouse_filter = 2
+offset_left = 560.0
+offset_top = 16.0
+offset_right = 720.0
+offset_bottom = 64.0
+color = Color(0.08, 0.08, 0.1, 1)
+
+[node name="Tiempo" type="Label" parent="Fondo/Marcador"]
+offset_left = 0.0
+offset_top = 2.0
+offset_right = 160.0
+offset_bottom = 30.0
+theme_override_colors/font_color = Color(1, 0.2, 0.15, 1)
+theme_override_font_sizes/font_size = 20
+text = "00:00"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Mensaje" type="Label" parent="Fondo/Marcador"]
+offset_left = 0.0
+offset_top = 30.0
+offset_right = 160.0
+offset_bottom = 46.0
+theme_override_colors/font_color = Color(1, 0.2, 0.15, 1)
+theme_override_font_sizes/font_size = 10
+text = "TIEMPO MUERTO"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CentroPista" type="ColorRect" parent="Fondo"]
+mouse_filter = 2
+offset_left = 610.0
+offset_top = 320.0
+offset_right = 670.0
+offset_bottom = 323.0
+color = Color(1, 1, 1, 1)
+
+[node name="Etiqueta" type="Label" parent="Fondo/CentroPista"]
+offset_left = -20.0
+offset_top = 6.0
+offset_right = 80.0
+offset_bottom = 20.0
+theme_override_colors/font_color = Color(0.35, 0.2, 0.1, 1)
+theme_override_font_sizes/font_size = 10
+text = "Centro"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Gradas" type="Node2D" parent="Fondo"]
+
+[node name="Escalon1" type="ColorRect" parent="Fondo/Gradas"]
+mouse_filter = 2
+offset_left = 820.0
+offset_top = 280.0
+offset_right = 980.0
+offset_bottom = 320.0
+color = Color(0.35, 0.38, 0.45, 1)
+
+[node name="Escalon2" type="ColorRect" parent="Fondo/Gradas"]
+mouse_filter = 2
+offset_left = 860.0
+offset_top = 240.0
+offset_right = 980.0
+offset_bottom = 280.0
+color = Color(0.32, 0.35, 0.42, 1)
+
+[node name="Escalon3" type="ColorRect" parent="Fondo/Gradas"]
+mouse_filter = 2
+offset_left = 900.0
+offset_top = 200.0
+offset_right = 980.0
+offset_bottom = 240.0
+color = Color(0.29, 0.32, 0.39, 1)
+
+[node name="Etiqueta" type="Label" parent="Fondo/Gradas"]
+offset_left = 820.0
+offset_top = 182.0
+offset_right = 980.0
+offset_bottom = 198.0
+theme_override_font_sizes/font_size = 10
+text = "Gradas"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Verja" type="Node2D" parent="Fondo"]
+
+[node name="Travesano" type="ColorRect" parent="Fondo/Verja"]
+mouse_filter = 2
+offset_left = 810.0
+offset_top = 230.0
+offset_right = 990.0
+offset_bottom = 233.0
+color = Color(0.15, 0.15, 0.17, 1)
+
+[node name="Barrote1" type="ColorRect" parent="Fondo/Verja"]
+mouse_filter = 2
+offset_left = 812.0
+offset_top = 230.0
+offset_right = 814.0
+offset_bottom = 320.0
+color = Color(0.15, 0.15, 0.17, 1)
+
+[node name="Barrote2" type="ColorRect" parent="Fondo/Verja"]
+mouse_filter = 2
+offset_left = 826.0
+offset_top = 230.0
+offset_right = 828.0
+offset_bottom = 320.0
+color = Color(0.15, 0.15, 0.17, 1)
+
+[node name="Barrote3" type="ColorRect" parent="Fondo/Verja"]
+mouse_filter = 2
+offset_left = 840.0
+offset_top = 230.0
+offset_right = 842.0
+offset_bottom = 320.0
+color = Color(0.15, 0.15, 0.17, 1)
+
+[node name="Barrote4" type="ColorRect" parent="Fondo/Verja"]
+mouse_filter = 2
+offset_left = 854.0
+offset_top = 230.0
+offset_right = 856.0
+offset_bottom = 320.0
+color = Color(0.15, 0.15, 0.17, 1)
+
+[node name="Barrote5" type="ColorRect" parent="Fondo/Verja"]
+mouse_filter = 2
+offset_left = 868.0
+offset_top = 230.0
+offset_right = 870.0
+offset_bottom = 320.0
+color = Color(0.15, 0.15, 0.17, 1)
+
+[node name="Barrote6" type="ColorRect" parent="Fondo/Verja"]
+mouse_filter = 2
+offset_left = 882.0
+offset_top = 230.0
+offset_right = 884.0
+offset_bottom = 320.0
+color = Color(0.15, 0.15, 0.17, 1)
+
+[node name="Barrote7" type="ColorRect" parent="Fondo/Verja"]
+mouse_filter = 2
+offset_left = 896.0
+offset_top = 230.0
+offset_right = 898.0
+offset_bottom = 320.0
+color = Color(0.15, 0.15, 0.17, 1)
+
+[node name="Barrote8" type="ColorRect" parent="Fondo/Verja"]
+mouse_filter = 2
+offset_left = 910.0
+offset_top = 230.0
+offset_right = 912.0
+offset_bottom = 320.0
+color = Color(0.15, 0.15, 0.17, 1)
+
+[node name="Barrote9" type="ColorRect" parent="Fondo/Verja"]
+mouse_filter = 2
+offset_left = 924.0
+offset_top = 230.0
+offset_right = 926.0
+offset_bottom = 320.0
+color = Color(0.15, 0.15, 0.17, 1)
+
+[node name="Barrote10" type="ColorRect" parent="Fondo/Verja"]
+mouse_filter = 2
+offset_left = 938.0
+offset_top = 230.0
+offset_right = 940.0
+offset_bottom = 320.0
+color = Color(0.15, 0.15, 0.17, 1)
+
+[node name="Barrote11" type="ColorRect" parent="Fondo/Verja"]
+mouse_filter = 2
+offset_left = 952.0
+offset_top = 230.0
+offset_right = 954.0
+offset_bottom = 320.0
+color = Color(0.15, 0.15, 0.17, 1)
+
+[node name="Barrote12" type="ColorRect" parent="Fondo/Verja"]
+mouse_filter = 2
+offset_left = 966.0
+offset_top = 230.0
+offset_right = 968.0
+offset_bottom = 320.0
+color = Color(0.15, 0.15, 0.17, 1)
+
+[node name="Barrote13" type="ColorRect" parent="Fondo/Verja"]
+mouse_filter = 2
+offset_left = 980.0
+offset_top = 230.0
+offset_right = 982.0
+offset_bottom = 320.0
+color = Color(0.15, 0.15, 0.17, 1)
+
+[node name="CajaEngranajes" type="ColorRect" parent="Fondo"]
+mouse_filter = 2
+offset_left = 1060.0
+offset_top = 236.0
+offset_right = 1080.0
+offset_bottom = 256.0
+color = Color(0.3, 0.3, 0.32, 1)
+
+[node name="Agujero" type="ColorRect" parent="Fondo/CajaEngranajes"]
+mouse_filter = 2
+offset_left = 7.0
+offset_top = 7.0
+offset_right = 13.0
+offset_bottom = 13.0
+color = Color(0.1, 0.1, 0.1, 1)
+
+[node name="PuertaAlmacen" type="ColorRect" parent="Fondo"]
+mouse_filter = 2
+offset_left = 1120.0
+offset_top = 220.0
+offset_right = 1180.0
+offset_bottom = 320.0
+color = Color(0.4, 0.25, 0.15, 1)
+
+[node name="Candado" type="ColorRect" parent="Fondo/PuertaAlmacen"]
+mouse_filter = 2
+offset_left = 44.0
+offset_top = 46.0
+offset_right = 52.0
+offset_bottom = 56.0
+color = Color(0.85, 0.75, 0.2, 1)
+
+[node name="Etiqueta" type="Label" parent="Fondo/PuertaAlmacen"]
+offset_left = -10.0
+offset_top = -16.0
+offset_right = 70.0
+offset_bottom = -2.0
+theme_override_font_sizes/font_size = 10
+text = "Almacén"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CanastaNorte" type="Node2D" parent="Fondo"]
+position = Vector2(1220, 40)
+
+[node name="Cable" type="Line2D" parent="Fondo/CanastaNorte"]
+points = PackedVector2Array(40, -40, 40, 0)
+width = 2.0
+default_color = Color(0.2, 0.2, 0.2, 1)
+
+[node name="Tablero" type="ColorRect" parent="Fondo/CanastaNorte"]
+mouse_filter = 2
+offset_left = 36.0
+offset_top = 0.0
+offset_right = 40.0
+offset_bottom = 50.0
+color = Color(0.95, 0.95, 0.95, 1)
+
+[node name="Aro" type="ColorRect" parent="Fondo/CanastaNorte"]
+mouse_filter = 2
+offset_left = 12.0
+offset_top = 40.0
+offset_right = 36.0
+offset_bottom = 43.0
+color = Color(0.95, 0.45, 0.1, 1)
+
+[node name="Red" type="Line2D" parent="Fondo/CanastaNorte"]
+points = PackedVector2Array(12, 43, 16, 60, 32, 60, 36, 43)
+width = 1.0
+default_color = Color(1, 1, 1, 1)
+
+[node name="Objetos" type="Node2D" parent="."]
+
+[node name="MochilaBase" parent="Objetos" instance=ExtResource("2_objeto")]
+position = Vector2(336, 292)
+nombre = "Mochila del base"
+texto_inspeccion = "La mochila del base. Huele a bocadillo de tortilla y a calcetín."
+item_que_da = ExtResource("10_chicle")
+desaparece_al_coger = false
+textura = ExtResource("4_mochila")
+
+[node name="Toalla" parent="Objetos" instance=ExtResource("2_objeto")]
+position = Vector2(256, 292)
+nombre = "Toalla seca"
+texto_inspeccion = "Una toalla del club, doblada en el banquillo. Nadie se ha secado el sudor con ella. Todavía."
+item_que_da = ExtResource("12_toalla")
+textura = ExtResource("13_toalla")
+
+[node name="Silbato" parent="Objetos" instance=ExtResource("2_objeto")]
+position = Vector2(640, 320)
+nombre = "Silbato dorado"
+texto_inspeccion = "El silbato dorado del míster. Brilla tanto que deslumbra."
+item_que_da = ExtResource("11_silbato")
+textura = ExtResource("3_silbato")
+
+[node name="Manivela" parent="Objetos" instance=ExtResource("2_objeto")]
+position = Vector2(900, 320)
+nombre = "Manivela"
+texto_inspeccion = "Una manivela. Parece de la caja de engranajes de la canasta."
+texto_no_puedo = "Está demasiado lejos. Mi brazo no es de goma."
+textura = ExtResource("5_manivela")
+
+[node name="Zonas" type="Node2D" parent="."]
+
+[node name="Charco" parent="Zonas" instance=ExtResource("6_zona")]
+position = Vector2(480, 322)
+texto_al_entrar = "¡Cuidado, que resbala! Alguien ha fregado y no ha puesto el cartel."
+textura = ExtResource("7_charco")
+
+[node name="SueloFisico" type="StaticBody2D" parent="."]
+
+[node name="Colision" type="CollisionShape2D" parent="SueloFisico"]
+position = Vector2(640, 340)
+shape = SubResource("RectangleShape2D_suelo")
+
+[node name="Limites" type="StaticBody2D" parent="."]
+
+[node name="Izquierdo" type="CollisionShape2D" parent="Limites"]
+position = Vector2(-10, 180)
+shape = SubResource("RectangleShape2D_limite")
+
+[node name="Derecho" type="CollisionShape2D" parent="Limites"]
+position = Vector2(1290, 180)
+shape = SubResource("RectangleShape2D_limite")
+
+[node name="Jugador" parent="." instance=ExtResource("1_jugador")]
+position = Vector2(180, 150)
+
+[node name="Camara" type="Camera2D" parent="Jugador"]
+limit_left = 0
+limit_top = 0
+limit_right = 1280
+limit_bottom = 360
+position_smoothing_enabled = true
+position_smoothing_speed = 6.0
+drag_horizontal_enabled = true
+drag_left_margin = 0.25
+drag_right_margin = 0.25
+
+[node name="HUD" parent="." instance=ExtResource("9_hud")]
+
+[node name="DialogBox" parent="." instance=ExtResource("8_dialogo")]
