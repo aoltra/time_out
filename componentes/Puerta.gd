@@ -7,6 +7,9 @@ extends ObjetoEscenario
 
 ## Escenario al que lleva. @export_file abre un selector de archivos en el Inspector.
 @export_file("*.tscn") var escena_destino: String = ""
+## Nombre del nodo Puerta del escenario de destino delante del que aparecerás
+## (por ejemplo, "PuertaPista" en el Vestíbulo). Vacío = donde esté el jugador.
+@export var puerta_llegada: String = ""
 
 @export_group("Caja gris")
 ## Tamaño del rectángulo (y de la zona que se puede tocar) si no hay textura.
@@ -48,11 +51,8 @@ func _describir() -> void:
 		return
 	# El objeto va a desaparecer con toda la escena: devolvemos la flecha del ratón.
 	Input.set_default_cursor_shape(Input.CURSOR_ARROW)
-	# Destruye la escena actual y carga la nueva. Los autoloads (GameState) siguen.
-	# call_deferred: estamos dentro del _physics_process del jugador (de ahí viene
-	# su señal destino_terminado). Si borramos la escena AHORA, el jugador se queda
-	# a medio paso de física sin mundo. Así se cambia al final del fotograma.
-	get_tree().change_scene_to_file.call_deferred(escena_destino)
+	# El autoload CambioEscena se encarga del cambio y de colocarnos al llegar.
+	CambioEscena.ir_a(escena_destino, puerta_llegada)
 
 
 ## También ampliamos el resaltado: además del Sprite, iluminamos el rectángulo.

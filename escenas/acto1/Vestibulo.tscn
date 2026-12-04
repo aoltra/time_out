@@ -304,12 +304,14 @@ position = Vector2(355, 320)
 nombre = "Conserjería"
 texto_inspeccion = "La puerta de la conserjería. Tiene un teclado numérico con una lucecita roja."
 escena_destino = "res://escenas/acto1/Conserjeria.tscn"
+puerta_llegada = "PuertaVestibulo"
 
 [node name="PuertaPista" parent="Objetos" instance=ExtResource("puerta")]
 position = Vector2(605, 320)
 nombre = "Pista"
 texto_inspeccion = "Por esa puerta se va a la pista principal. Huele a parqué y a linimento."
 escena_destino = "res://escenas/acto1/PistaPrincipal.tscn"
+puerta_llegada = "PuertaVestibulo"
 
 [node name="SueloFisico" type="StaticBody2D" parent="."]
 

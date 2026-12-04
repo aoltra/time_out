@@ -428,6 +428,7 @@ position = Vector2(120, 320)
 nombre = "Vestíbulo"
 texto_inspeccion = "La puerta del vestíbulo. Por ahí entré… y por ahí NO se sale a la calle."
 escena_destino = "res://escenas/acto1/Vestibulo.tscn"
+puerta_llegada = "PuertaPista"
 
 [node name="Zonas" type="Node2D" parent="."]
 

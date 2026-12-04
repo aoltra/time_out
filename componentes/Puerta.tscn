@@ -3,7 +3,7 @@
 [ext_resource type="PackedScene" path="res://componentes/ObjetoEscenario.tscn" id="1_base"]
 [ext_resource type="Script" path="res://componentes/Puerta.gd" id="2_script"]
 
-[node name="Puerta" instance=ExtResource("1_base")]
+[node name="Puerta" groups=["puertas"] instance=ExtResource("1_base")]
 script = ExtResource("2_script")
 nombre = "Puerta"
 distancia_uso = 0.0

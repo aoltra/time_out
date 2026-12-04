@@ -279,6 +279,7 @@ position = Vector2(50, 320)
 nombre = "Vestíbulo"
 texto_inspeccion = "La puerta que da al vestíbulo."
 escena_destino = "res://escenas/acto1/Vestibulo.tscn"
+puerta_llegada = "PuertaConserjeria"
 
 [node name="SueloFisico" type="StaticBody2D" parent="."]
 
