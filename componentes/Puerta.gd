@@ -6,6 +6,9 @@ extends ObjetoEscenario
 ## Mientras no tenga dibujo (textura), se pinta como un rectángulo de caja gris.
 
 ## Escenario al que lleva. @export_file abre un selector de archivos en el Inspector.
+## La escena del teclado se carga una vez, al cargar este script (preload).
+const TECLADO: PackedScene = preload("res://componentes/TecladoCodigo.tscn")
+
 @export_file("*.tscn") var escena_destino: String = ""
 ## Nombre del nodo Puerta del escenario de destino delante del que aparecerás
 ## (por ejemplo, "PuertaPista" en el Vestíbulo). Vacío = donde esté el jugador.
@@ -16,6 +19,9 @@ extends ObjetoEscenario
 @export var requiere_item: String = ""
 ## Flag que tiene que estar puesto (por ejemplo "codigo_conserjeria"). Vacío = no.
 @export var requiere_flag: String = ""
+## Código del teclado numérico (por ejemplo "1985"). Si tiene, al llegar a la
+## puerta cerrada aparece el teclado. Vacío = sin teclado.
+@export var codigo: String = ""
 ## Si true, el ítem se gasta al abrir (desaparece del inventario).
 @export var gastar_item: bool = false
 ## Lo que dice al tocarla cerrada. ¡Que dé una pista!
@@ -64,7 +70,7 @@ func _preparar_caja_gris() -> void:
 func esta_abierta() -> bool:
 	if GameState.leer_estado(self, "abierta", false):
 		return true
-	return requiere_item == "" and requiere_flag == ""
+	return requiere_item == "" and requiere_flag == "" and codigo == ""
 
 
 ## ¿Se cumplen ahora las condiciones para abrirla?
@@ -80,7 +86,12 @@ func _puede_abrirse() -> bool:
 ## abrimos (si se puede) y cruzamos.
 func _describir() -> void:
 	if not esta_abierta():
-		if not _puede_abrirse():
+		if codigo != "":
+			# Cerradura con código: sale el teclado y esperamos al jugador.
+			if not await _pedir_codigo():
+				_decir(texto_cerrada)  # Se fue sin acertar: le damos la pista.
+				return
+		elif not _puede_abrirse():
 			_decir(texto_cerrada)
 			return
 		_abrir()
@@ -91,6 +102,17 @@ func _describir() -> void:
 			if dialogo != null:
 				await dialogo.cerrado
 	_cruzar()
+
+
+## Crea el teclado, lo enseña, espera la respuesta y lo borra.
+## Devuelve true si el jugador acertó el código.
+func _pedir_codigo() -> bool:
+	# instantiate() crea una copia de la escena (como arrastrarla al árbol en el editor).
+	var teclado := TECLADO.instantiate()
+	get_tree().current_scene.add_child(teclado)
+	var acertado: bool = await teclado.pedir_codigo(codigo, "Código de %s" % nombre.to_lower())
+	teclado.queue_free()
+	return acertado
 
 
 ## Abre la puerta para siempre: lo apunta en la libreta del escenario.

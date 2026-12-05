@@ -4,6 +4,9 @@
 [ext_resource type="PackedScene" path="res://componentes/HUD.tscn" id="2_hud"]
 [ext_resource type="PackedScene" path="res://componentes/DialogBox.tscn" id="3_dialogo"]
 [ext_resource type="PackedScene" path="res://componentes/Puerta.tscn" id="puerta"]
+[ext_resource type="PackedScene" path="res://componentes/ObjetoEscenario.tscn" id="objeto"]
+[ext_resource type="Resource" path="res://datos/items/palo_escoba.tres" id="palo_item"]
+[ext_resource type="Texture2D" path="res://arte/objetos/palo_escoba.png" id="palo_textura"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_suelo"]
 size = Vector2(640, 40)
@@ -273,6 +276,13 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="Objetos" type="Node2D" parent="."]
+
+[node name="PaloEscoba" parent="Objetos" instance=ExtResource("objeto")]
+position = Vector2(500, 320)
+nombre = "Palo de escoba"
+texto_inspeccion = "Un palo de escoba apoyado en el cuarto de limpieza. La escoba se fue de vacaciones."
+item_que_da = ExtResource("palo_item")
+textura = ExtResource("palo_textura")
 
 [node name="PuertaVestibulo" parent="Objetos" instance=ExtResource("puerta")]
 position = Vector2(50, 320)

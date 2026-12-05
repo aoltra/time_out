@@ -4,6 +4,8 @@
 [ext_resource type="PackedScene" path="res://componentes/HUD.tscn" id="2_hud"]
 [ext_resource type="PackedScene" path="res://componentes/DialogBox.tscn" id="3_dialogo"]
 [ext_resource type="PackedScene" path="res://componentes/Puerta.tscn" id="puerta"]
+[ext_resource type="PackedScene" path="res://componentes/ObjetoEscenario.tscn" id="objeto"]
+[ext_resource type="Texture2D" path="res://arte/objetos/placa.png" id="placa"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_suelo"]
 size = Vector2(640, 40)
@@ -160,33 +162,6 @@ text = "Trofeos"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Placa" type="ColorRect" parent="Fondo"]
-mouse_filter = 2
-offset_left = 280.0
-offset_top = 200.0
-offset_right = 310.0
-offset_bottom = 222.0
-color = Color(0.996, 0.682, 0.204, 1)
-
-[node name="Borde" type="ColorRect" parent="Fondo/Placa"]
-mouse_filter = 2
-offset_left = 2.0
-offset_top = 2.0
-offset_right = 28.0
-offset_bottom = 20.0
-color = Color(0.969, 0.463, 0.133, 1)
-
-[node name="Etiqueta" type="Label" parent="Fondo/Placa"]
-offset_left = -20.0
-offset_top = -16.0
-offset_right = 50.0
-offset_bottom = -2.0
-theme_override_colors/font_color = Color(0.094, 0.078, 0.145, 1)
-theme_override_font_sizes/font_size = 10
-text = "Placa"
-horizontal_alignment = 1
-vertical_alignment = 1
-
 [node name="Teclado" type="ColorRect" parent="Fondo"]
 mouse_filter = 2
 offset_left = 392.0
@@ -299,14 +274,22 @@ vertical_alignment = 1
 
 [node name="Objetos" type="Node2D" parent="."]
 
+[node name="Placa" parent="Objetos" instance=ExtResource("objeto")]
+position = Vector2(295, 224)
+nombre = "Placa del club"
+texto_inspeccion = "«Club de Baloncesto Teodoro Llorente Abastos. Fundado en 1985». Debajo, un balón grabado y muchas huellas de dedos."
+texto_no_puedo = "Está atornillada a la pared. Pone: «Fundado en 1985». Qué año tan… memorable."
+textura = ExtResource("placa")
+
 [node name="PuertaConserjeria" parent="Objetos" instance=ExtResource("puerta")]
 position = Vector2(355, 320)
 nombre = "Conserjería"
 texto_inspeccion = "La puerta de la conserjería. Tiene un teclado numérico con una lucecita roja."
 escena_destino = "res://escenas/acto1/Conserjeria.tscn"
 puerta_llegada = "PuertaVestibulo"
-requiere_flag = "codigo_conserjeria"
+codigo = "1985"
 texto_cerrada = "Cerrada. El teclado pide un código de 4 cifras… ¿Un año, quizá?"
+texto_al_abrir = "¡Bip-bip-clac! La luz del teclado se pone verde."
 
 [node name="PuertaPista" parent="Objetos" instance=ExtResource("puerta")]
 position = Vector2(605, 320)
