@@ -23,6 +23,12 @@ var inventario: Array[ItemData] = []
 ## Si un flag no está en el diccionario, se considera false.
 var flags: Dictionary = {}
 
+## Lo que ha cambiado en cada escenario, para que siga así al volver.
+## { ruta de la escena: { ruta del nodo: { clave: valor } } }
+## Por ejemplo:
+## { "res://escenas/acto1/PistaPrincipal.tscn": { "Objetos/Silbato": { "recogido": true } } }
+var escenarios: Dictionary = {}
+
 
 # --- Inventario ---
 
@@ -73,10 +79,39 @@ func flag(nombre: String) -> bool:
 	return flags.get(nombre, false)
 
 
+# --- Estado de cada escenario ---
+
+## Apunta algo de un nodo del escenario actual ("recogido", "abierta"...).
+func guardar_estado(nodo: Node, clave: String, valor: Variant) -> void:
+	var escena: String = nodo.get_tree().current_scene.scene_file_path
+	var ruta := _ruta_en_escena(nodo)
+	# get(..., {}) devuelve un diccionario vacío si aún no había nada apuntado.
+	var del_escenario: Dictionary = escenarios.get(escena, {})
+	var del_nodo: Dictionary = del_escenario.get(ruta, {})
+	del_nodo[clave] = valor
+	del_escenario[ruta] = del_nodo
+	escenarios[escena] = del_escenario
+
+
+## Lee lo apuntado de un nodo del escenario actual, o "por_defecto" si no hay nada.
+func leer_estado(nodo: Node, clave: String, por_defecto: Variant = null) -> Variant:
+	var escena: String = nodo.get_tree().current_scene.scene_file_path
+	var del_escenario: Dictionary = escenarios.get(escena, {})
+	var del_nodo: Dictionary = del_escenario.get(_ruta_en_escena(nodo), {})
+	return del_nodo.get(clave, por_defecto)
+
+
+## Ruta del nodo dentro de su escenario ("Objetos/Silbato"). Es la misma cada
+## vez que se carga la escena, así que sirve para reconocerlo al volver.
+func _ruta_en_escena(nodo: Node) -> String:
+	return str(nodo.get_tree().current_scene.get_path_to(nodo))
+
+
 # --- Partida ---
 
 ## Vacía todo, como al empezar una partida nueva.
 func reiniciar() -> void:
 	inventario.clear()
 	flags.clear()
+	escenarios.clear()
 	inventario_cambiado.emit()

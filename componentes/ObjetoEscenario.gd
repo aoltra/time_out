@@ -21,6 +21,8 @@ extends Area2D
 ## true: el objeto ES el ítem (el silbato) y desaparece al cogerlo.
 ## false: el ítem estaba DENTRO (el chicle en la mochila) y el objeto se queda.
 @export var desaparece_al_coger: bool = true
+## Lo que dice si vuelves a tocarlo cuando ya cogiste lo que había dentro.
+@export var texto_vacio: String = "Ya cogí lo que había aquí."
 
 @export_group("Aspecto")
 ## Imagen del objeto. La zona que se puede tocar se ajusta sola a su tamaño.
@@ -35,6 +37,11 @@ extends Area2D
 
 
 func _ready() -> void:
+	# Si ya lo recogimos en otra visita, este objeto no debe estar: fuera.
+	if desaparece_al_coger and GameState.leer_estado(self, "recogido", false):
+		queue_free()
+		return
+
 	# Etiqueta con el nombre, oculta hasta que el ratón pase por encima.
 	$Nombre.text = nombre
 
@@ -135,6 +142,12 @@ func _describir() -> void:
 
 ## Mete el ítem en el inventario y el objeto desaparece del escenario.
 func _recoger() -> void:
+	# Lo que estaba dentro (el chicle de la mochila) ya se cogió en otra ocasión.
+	# Aunque ya no lo llevemos (porque se gastó), no vuelve a aparecer.
+	if GameState.leer_estado(self, "recogido", false):
+		_decir(texto_vacio)
+		return
+
 	# GameState es el autoload: se usa por su nombre desde cualquier sitio.
 	if not GameState.anadir_item(item_que_da):
 		# Ya lo cogimos antes y el objeto se quedó (la mochila).
@@ -142,6 +155,8 @@ func _recoger() -> void:
 		return
 
 	_decir("Te llevas: %s." % item_que_da.nombre)
+	# Lo apuntamos en el GameState para que siga así al volver al escenario.
+	GameState.guardar_estado(self, "recogido", true)
 	if not desaparece_al_coger:
 		return
 

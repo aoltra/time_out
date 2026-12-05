@@ -400,6 +400,7 @@ nombre = "Mochila del base"
 texto_inspeccion = "La mochila del base. Huele a bocadillo de tortilla y a calcetín."
 item_que_da = ExtResource("10_chicle")
 desaparece_al_coger = false
+texto_vacio = "La mochila del base ya no tiene nada útil. Solo un calcetín. Solo uno."
 textura = ExtResource("4_mochila")
 
 [node name="Toalla" parent="Objetos" instance=ExtResource("2_objeto")]
