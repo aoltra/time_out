@@ -305,6 +305,8 @@ nombre = "Conserjería"
 texto_inspeccion = "La puerta de la conserjería. Tiene un teclado numérico con una lucecita roja."
 escena_destino = "res://escenas/acto1/Conserjeria.tscn"
 puerta_llegada = "PuertaVestibulo"
+requiere_flag = "codigo_conserjeria"
+texto_cerrada = "Cerrada. El teclado pide un código de 4 cifras… ¿Un año, quizá?"
 
 [node name="PuertaPista" parent="Objetos" instance=ExtResource("puerta")]
 position = Vector2(605, 320)

@@ -20,3 +20,18 @@ mouse_filter = 2
 offset_right = 6.0
 offset_bottom = 6.0
 color = Color(0.996, 0.682, 0.204, 1)
+
+[node name="Candado" type="ColorRect" parent="Visual"]
+visible = false
+mouse_filter = 2
+offset_right = 8.0
+offset_bottom = 10.0
+color = Color(0.996, 0.682, 0.204, 1)
+
+[node name="Arco" type="ColorRect" parent="Visual/Candado"]
+mouse_filter = 2
+offset_left = 2.0
+offset_top = -3.0
+offset_right = 6.0
+offset_bottom = 0.0
+color = Color(0.753, 0.796, 0.863, 1)

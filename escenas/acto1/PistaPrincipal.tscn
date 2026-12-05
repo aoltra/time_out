@@ -337,32 +337,6 @@ offset_right = 13.0
 offset_bottom = 13.0
 color = Color(0.1, 0.1, 0.1, 1)
 
-[node name="PuertaAlmacen" type="ColorRect" parent="Fondo"]
-mouse_filter = 2
-offset_left = 1120.0
-offset_top = 220.0
-offset_right = 1180.0
-offset_bottom = 320.0
-color = Color(0.4, 0.25, 0.15, 1)
-
-[node name="Candado" type="ColorRect" parent="Fondo/PuertaAlmacen"]
-mouse_filter = 2
-offset_left = 44.0
-offset_top = 46.0
-offset_right = 52.0
-offset_bottom = 56.0
-color = Color(0.85, 0.75, 0.2, 1)
-
-[node name="Etiqueta" type="Label" parent="Fondo/PuertaAlmacen"]
-offset_left = -10.0
-offset_top = -16.0
-offset_right = 70.0
-offset_bottom = -2.0
-theme_override_font_sizes/font_size = 10
-text = "Almacén"
-horizontal_alignment = 1
-vertical_alignment = 1
-
 [node name="CanastaNorte" type="Node2D" parent="Fondo"]
 position = Vector2(1220, 40)
 
@@ -430,6 +404,17 @@ nombre = "Vestíbulo"
 texto_inspeccion = "La puerta del vestíbulo. Por ahí entré… y por ahí NO se sale a la calle."
 escena_destino = "res://escenas/acto1/Vestibulo.tscn"
 puerta_llegada = "PuertaPista"
+
+[node name="PuertaAlmacen" parent="Objetos" instance=ExtResource("puerta")]
+position = Vector2(1150, 320)
+nombre = "Almacén"
+texto_inspeccion = "La puerta del almacén de material. Tiene un candado dorado. Dorado como… algo que he visto brillar allá arriba."
+texto_no_puedo = "El almacén ya está abierto, pero eso es otra historia (Acto II)."
+requiere_item = "llave_dorada"
+texto_cerrada = "Cerrada con un candado dorado. Necesito una llave… dorada, a poder ser."
+texto_al_abrir = "¡Clic! La llave dorada entra a la primera."
+mostrar_candado = true
+color = Color(0.4, 0.25, 0.15, 1)
 
 [node name="Zonas" type="Node2D" parent="."]
 
