@@ -82,14 +82,14 @@ Objetivo: tocar cosas y que el juego responda.
 
 ## Fase 4 — Estado global e inventario
 
-- [ ] **4.1 Autoload `GameState.gd`** con `inventario: Array` y `flags: Dictionary`.
+- [x] **4.1 Autoload `GameState.gd`** con `inventario: Array` y `flags: Dictionary`.
   - Aprendes: autoloads y por qué existen (sobreviven al cambiar de escena).
-- [ ] **4.2 Ítems como datos** (`Resource` personalizado `ItemData`: `id`, `nombre`, `icono`, `descripcion`).
+- [x] **4.2 Ítems como datos** (`Resource` personalizado `ItemData`: `id`, `nombre`, `icono`, `descripcion`).
   - Aprendes: `class_name`, recursos `.tres`.
-- [ ] **4.3 Recoger un objeto**: desaparece del escenario y se añade al inventario.
-- [ ] **4.4 Barra de inventario inferior** que se redibuja con la señal `inventario_cambiado`.
+- [x] **4.3 Recoger un objeto**: desaparece del escenario y se añade al inventario.
+- [x] **4.4 Barra de inventario inferior** que se redibuja con la señal `inventario_cambiado`.
   - ✅ Hecho cuando: recoges chicle, toalla y silbato, y aparecen abajo.
-- [ ] **4.5 Inspeccionar ítems del inventario.**
+- [x] **4.5 Inspeccionar ítems del inventario.**
 
 ---
 
@@ -97,15 +97,15 @@ Objetivo: tocar cosas y que el juego responda.
 
 Objetivo: moverse entre varios escenarios sin perder nada.
 
-- [ ] **5.1 Reorganizar**: `Acto1.tscn` → `escenas/acto1/PistaPrincipal.tscn`. Crear `Vestibulo.tscn` y `Conserjeria.tscn` en caja gris.
-- [ ] **5.2 `Puerta.tscn`**: al tocarla, el jugador camina hasta ella y se cambia de escenario.
+- [x] **5.1 Reorganizar**: `Acto1.tscn` → `escenas/acto1/PistaPrincipal.tscn`. Crear `Vestibulo.tscn` y `Conserjeria.tscn` en caja gris.
+- [x] **5.2 `Puerta.tscn`**: al tocarla, el jugador camina hasta ella y se cambia de escenario.
   - Aprendes: `get_tree().change_scene_to_file()`, `@export` de rutas de escena.
-- [ ] **5.3 Punto de llegada**: autoload `CambioEscena.gd` que recuerda por qué puerta sales y coloca al jugador junto a la puerta de llegada.
+- [x] **5.3 Punto de llegada**: autoload `CambioEscena.gd` que recuerda por qué puerta sales y coloca al jugador junto a la puerta de llegada.
   - Aprendes: grupos de nodos, buscar nodos por nombre al cargar una escena.
-- [ ] **5.4 Estado de cada escenario** en `GameState`: lo recogido no reaparece al volver; lo abierto sigue abierto.
-- [ ] **5.5 Transición con fundido** a negro.
+- [x] **5.4 Estado de cada escenario** en `GameState`: lo recogido no reaparece al volver; lo abierto sigue abierto.
+- [x] **5.5 Transición con fundido** a negro.
   - Aprendes: `CanvasLayer` + `ColorRect` + `Tween`, `await` de una animación.
-- [ ] **5.6 Puertas bloqueadas**: `requiere_item` / `requiere_flag` en el Inspector; si falta, frase con pista.
+- [x] **5.6 Puertas bloqueadas**: `requiere_item` / `requiere_flag` en el Inspector; si falta, frase con pista.
 - [ ] **5.7 `TecladoCodigo.tscn`**: teclado numérico reutilizable (la conserjería ahora; la jaula y la puerta blindada después).
   - ✅ Hecho cuando: vas Vestíbulo → Pista → Vestíbulo → Conserjería (con código), recoges algo, vuelves, y no ha reaparecido.
 
