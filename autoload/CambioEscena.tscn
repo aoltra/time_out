@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://autoload/CambioEscena.gd" id="1_script"]
+
+[node name="CambioEscena" type="Node"]
+script = ExtResource("1_script")
+
+[node name="Fundido" type="CanvasLayer" parent="."]
+layer = 100
+
+[node name="Negro" type="ColorRect" parent="Fundido"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.094, 0.078, 0.145, 0)
