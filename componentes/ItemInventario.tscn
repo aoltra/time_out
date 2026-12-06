@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://componentes/ItemInventario.gd" id="1_script"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hueco"]
+bg_color = Color(0.227, 0.267, 0.4, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.545, 0.608, 0.706, 1)
+
+[node name="ItemInventario" type="PanelContainer"]
+custom_minimum_size = Vector2(24, 24)
+size_flags_vertical = 4
+theme_override_styles/panel = SubResource("StyleBoxFlat_hueco")
+script = ExtResource("1_script")
+
+[node name="Icono" type="TextureRect" parent="."]
+layout_mode = 2
+mouse_filter = 2
+stretch_mode = 3

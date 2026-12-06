@@ -36,18 +36,9 @@ bg_color = Color(0.094, 0.078, 0.145, 0.9)
 border_width_top = 2
 border_color = Color(0.918, 0.831, 0.667, 1)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hueco"]
-bg_color = Color(0.227, 0.267, 0.4, 1)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 1
-border_color = Color(0.545, 0.608, 0.706, 1)
-
 [node name="HUD" type="CanvasLayer" groups=["hud"]]
 layer = 5
 script = ExtResource("1_script")
-estilo_hueco = SubResource("StyleBoxFlat_hueco")
 
 [node name="CapaLupa" type="Control" parent="."]
 visible = false

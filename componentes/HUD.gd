@@ -12,11 +12,8 @@ const MASCARA_INTERACTIVOS: int = 4
 ## Lo que se dice al usar la lupa donde no hay nada.
 @export var texto_nada: String = "No veo nada interesante por ahí."
 
-@export_group("Inventario")
-## Recuadro de cada hueco de la barra de inventario.
-@export var estilo_hueco: StyleBox
-## Tamaño de cada hueco. Los iconos son de 16×16; el resto es margen.
-@export var tamano_hueco: Vector2 = Vector2(24, 24)
+## Escena de cada hueco de la barra (se instancia una por ítem).
+const ITEM_INVENTARIO: PackedScene = preload("res://componentes/ItemInventario.tscn")
 
 
 func _ready() -> void:
@@ -45,36 +42,20 @@ func _redibujar_inventario() -> void:
 		huecos.add_child(_crear_hueco(item))
 
 
-## Crea por código el nodo de un hueco: un recuadro con el icono dentro.
-##   Hueco (PanelContainer)
-##   └── Icono (TextureRect)
+## Crea el hueco de un ítem a partir de la escena ItemInventario.tscn.
 func _crear_hueco(item: ItemData) -> Control:
-	var hueco := PanelContainer.new()
-	hueco.name = item.id
-	hueco.custom_minimum_size = tamano_hueco
-	# Que la barra no lo estire en vertical: centrado y de su tamaño mínimo.
-	hueco.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	hueco.add_theme_stylebox_override("panel", estilo_hueco)
-	hueco.tooltip_text = item.nombre  # En PC, al dejar el ratón encima.
-
-	var icono := TextureRect.new()
-	icono.texture = item.icono
-	icono.stretch_mode = TextureRect.STRETCH_KEEP_CENTERED  # 16×16, sin estirar.
-	hueco.add_child(icono)
-
-	# Al tocar el hueco, inspeccionamos SU ítem. bind() "pega" el ítem a la
-	# llamada: la señal solo trae el evento, y bind añade el item detrás.
-	hueco.gui_input.connect(_on_hueco_gui_input.bind(item))
+	var hueco := ITEM_INVENTARIO.instantiate()
+	hueco.item = item  # Antes de add_child, para que su _ready() ya lo tenga.
+	# El hueco sabe arrastrarse solo; al HUD solo le avisa cuando lo TOCAN.
+	hueco.tocado.connect(_on_item_tocado)
 	return hueco
 
 
-## Un toque (con cualquier botón, o con la lupa encendida) sobre un ítem de la
-## barra lo inspecciona. Arrastrarlo para usarlo llegará en la fase 6.
-func _on_hueco_gui_input(event: InputEvent, item: ItemData) -> void:
-	if event is InputEventMouseButton and event.pressed:
-		get_viewport().set_input_as_handled()
-		apagar_lupa()  # Si estaba encendida, ya ha cumplido.
-		inspeccionar_item(item)
+## Un toque sin arrastrar (con cualquier botón, o con la lupa encendida) sobre
+## un ítem de la barra lo inspecciona.
+func _on_item_tocado(item: ItemData) -> void:
+	apagar_lupa()  # Si estaba encendida, ya ha cumplido.
+	inspeccionar_item(item)
 
 
 ## Muestra la descripción de un ítem del inventario en el bocadillo.
