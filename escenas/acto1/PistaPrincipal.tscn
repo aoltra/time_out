@@ -12,6 +12,7 @@
 [ext_resource type="Resource" path="res://datos/items/chicle.tres" id="10_chicle"]
 [ext_resource type="Resource" path="res://datos/items/silbato.tres" id="11_silbato"]
 [ext_resource type="Resource" path="res://datos/items/toalla.tres" id="12_toalla"]
+[ext_resource type="Resource" path="res://datos/items/manivela.tres" id="14_manivela"]
 [ext_resource type="Texture2D" path="res://arte/objetos/toalla.png" id="13_toalla"]
 [ext_resource type="PackedScene" path="res://componentes/Puerta.tscn" id="puerta"]
 
@@ -396,6 +397,9 @@ position = Vector2(900, 320)
 nombre = "Manivela"
 texto_inspeccion = "Una manivela. Parece de la caja de engranajes de la canasta."
 texto_no_puedo = "Está demasiado lejos. Mi brazo no es de goma."
+item_que_da = ExtResource("14_manivela")
+item_necesario = "palo_pegajoso"
+texto_al_coger = "Metes el palo pegajoso entre los barrotes y… ¡pescada! La manivela se queda pegada al chicle."
 textura = ExtResource("5_manivela")
 
 [node name="PuertaVestibulo" parent="Objetos" instance=ExtResource("puerta")]

@@ -10,6 +10,8 @@ const RUTA: String = "res://datos/recetas.json"
 ## Lo que dice el personaje si dos ítems no se pueden combinar.
 ## (En el paso 6.5 habrá frases graciosas distintas.)
 const TEXTO_NO_COMBINAN: String = "No se me ocurre cómo juntar %s con %s."
+## Lo que dice si un ítem no sirve con un objeto del escenario.
+const TEXTO_NO_SIRVE: String = "Usar %s con %s no sirve de nada."
 
 # Lista de recetas tal cual vienen del JSON: cada una es un Dictionary con
 # "ingredientes" (lista de 2 ids), "resultado" (id) y "texto".
@@ -66,10 +68,25 @@ func combinar(a: ItemData, b: ItemData) -> String:
 	if receta.is_empty():
 		return TEXTO_NO_COMBINAN % [a.nombre.to_lower(), b.nombre.to_lower()]
 
+	return _aplicar(receta)
+
+
+## Intenta usar un ítem del inventario con un objeto del escenario (por su id,
+## por ejemplo "cubo"). Devuelve lo que debe decir el personaje.
+func usar_en_objeto(item: ItemData, id_objeto: String, nombre_objeto: String) -> String:
+	var receta := {} if id_objeto == "" else buscar(item.id, id_objeto)
+	if receta.is_empty():
+		return TEXTO_NO_SIRVE % [item.nombre.to_lower(), nombre_objeto.to_lower()]
+	return _aplicar(receta)
+
+
+## Aplica una receta: gasta los ingredientes QUE ESTÉN EN EL INVENTARIO (un
+## objeto del escenario, como el cubo, no se gasta) y añade el resultado.
+func _aplicar(receta: Dictionary) -> String:
 	var resultado := ItemData.cargar(receta["resultado"])
 	if resultado == null:
 		return "Algo ha fallado al combinar. (Mira el Depurador.)"
-	GameState.quitar_item(a.id)
-	GameState.quitar_item(b.id)
+	for id_ingrediente in receta["ingredientes"]:
+		GameState.quitar_item(id_ingrediente)  # Si no lo llevamos, no hace nada.
 	GameState.anadir_item(resultado)
 	return receta.get("texto", "¡Has conseguido: %s!" % resultado.nombre)

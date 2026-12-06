@@ -138,13 +138,16 @@ func _cruzar() -> void:
 	CambioEscena.ir_a(escena_destino, puerta_llegada)
 
 
+## Usar un ítem sobre la puerta: si es su llave, es lo mismo que tocarla.
+func _usar_item(item: ItemData) -> void:
+	if not esta_abierta() and item.id == requiere_item:
+		_describir()  # Abre (lleva la llave) y cruza.
+	else:
+		super(item)   # Lo normal de cualquier objeto (recetas o "no sirve").
+
+
 ## También ampliamos el resaltado: además del Sprite, iluminamos el rectángulo.
-func _on_mouse_entered() -> void:
-	super()  # Lo que ya hacía el padre (brillo, nombre, manita)...
+func resaltar(encendido: bool) -> void:
+	super(encendido)  # Lo que ya hacía el padre (brillo y nombre)...
 	$Visual.modulate = $Sprite.modulate  # ...y además esto.
-
-
-func _on_mouse_exited() -> void:
-	super()
-	$Visual.modulate = Color.WHITE
 	$Nombre.visible = true  # El padre la esconde; en las puertas, siempre visible.

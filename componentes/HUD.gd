@@ -22,6 +22,12 @@ func _ready() -> void:
 	$BotonLupa.toggled.connect(_on_boton_lupa_toggled)
 	$CapaLupa.gui_input.connect(_on_capa_lupa_gui_input)
 
+	# CapaSoltar no tiene script: le "prestamos" dos funciones del HUD para que
+	# pueda recibir ítems arrastrados (el primer Callable vacío = no se arrastra
+	# nada DESDE ella).
+	$CapaSoltar.set_drag_forwarding(Callable(), _puede_soltar_en_escenario, _soltar_en_escenario)
+	$CapaSoltar.mouse_exited.connect(_resaltar_objeto.bind(null))
+
 	# La barra no sabe CUÁNDO cambia el inventario: el GameState le avisa.
 	GameState.inventario_cambiado.connect(_redibujar_inventario)
 	# Y la dibujamos ya, por si al cargar la escena ya llevábamos cosas.
@@ -79,6 +85,49 @@ func _decir(texto: String) -> void:
 		dialogo.mostrar(texto)
 
 
+# --- Soltar ítems sobre el escenario ---
+
+# El objeto del escenario que está resaltado mientras arrastramos.
+var _objeto_resaltado: ObjetoEscenario = null
+
+
+## Las notificaciones de arrastre llegan a TODOS los nodos del árbol.
+## Solo mientras se arrastra algo, la CapaSoltar recibe el ratón; el resto del
+## tiempo es "invisible" y los toques llegan al escenario como siempre.
+func _notification(what: int) -> void:
+	match what:
+		NOTIFICATION_DRAG_BEGIN:
+			$CapaSoltar.mouse_filter = Control.MOUSE_FILTER_STOP
+		NOTIFICATION_DRAG_END:
+			$CapaSoltar.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			_resaltar_objeto(null)
+
+
+## "¿Se puede soltar aquí?": solo si es un ítem y hay un objeto debajo.
+func _puede_soltar_en_escenario(posicion: Vector2, data: Variant) -> bool:
+	var objeto: ObjetoEscenario = _objeto_en(posicion) if data is ItemData else null
+	_resaltar_objeto(objeto)
+	return objeto != null
+
+
+func _soltar_en_escenario(posicion: Vector2, data: Variant) -> void:
+	var objeto := _objeto_en(posicion)
+	_resaltar_objeto(null)
+	if objeto != null:
+		objeto.usar_item(data)  # El jugador va hasta él y lo usa.
+
+
+## Apaga el resaltado del objeto anterior y enciende el del nuevo (o ninguno).
+func _resaltar_objeto(objeto: ObjetoEscenario) -> void:
+	if objeto == _objeto_resaltado:
+		return
+	if is_instance_valid(_objeto_resaltado):
+		_objeto_resaltado.resaltar(false)
+	_objeto_resaltado = objeto
+	if objeto != null:
+		objeto.resaltar(true)
+
+
 # --- Lupa ---
 
 ## Con la lupa encendida, la CapaLupa tapa la pantalla y se queda los toques:
@@ -108,7 +157,7 @@ func _on_capa_lupa_gui_input(event: InputEvent) -> void:
 
 ## Pregunta al motor de física: "¿qué objeto interactivo hay en este punto?".
 ## Devuelve el objeto o null si no hay ninguno.
-func _objeto_en(posicion_pantalla: Vector2) -> Node:
+func _objeto_en(posicion_pantalla: Vector2) -> ObjetoEscenario:
 	# El toque llega en coordenadas de PANTALLA, pero los objetos viven en el
 	# MUNDO (que se desplaza con la cámara). La transformación del canvas pasa
 	# del mundo a la pantalla; su inversa, de la pantalla al mundo.
@@ -123,6 +172,6 @@ func _objeto_en(posicion_pantalla: Vector2) -> Node:
 
 	var espacio := get_viewport().find_world_2d().direct_space_state
 	for resultado in espacio.intersect_point(consulta):
-		if resultado.collider.has_method("inspeccionar"):
+		if resultado.collider is ObjetoEscenario:
 			return resultado.collider
 	return null

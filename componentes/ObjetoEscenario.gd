@@ -6,6 +6,9 @@ extends Area2D
 
 ## Nombre que verá el jugador (por ejemplo, al pasar el ratón por encima).
 @export var nombre: String = "Objeto"
+## Identificador para las recetas de "ítem + objeto" (por ejemplo "cubo").
+## Vacío = ningún ítem tiene receta con este objeto.
+@export var id: String = ""
 
 @export_group("Textos")
 ## Comentario gracioso al inspeccionarlo con la lupa o el clic derecho.
@@ -21,6 +24,11 @@ extends Area2D
 ## true: el objeto ES el ítem (el silbato) y desaparece al cogerlo.
 ## false: el ítem estaba DENTRO (el chicle en la mochila) y el objeto se queda.
 @export var desaparece_al_coger: bool = true
+## id del ítem que hace falta para cogerlo (la manivela tras la verja solo se
+## pesca con el "palo_pegajoso"). Vacío = se coge con la mano.
+@export var item_necesario: String = ""
+## Lo que dice al cogerlo. Vacío = "Te llevas: <nombre del ítem>."
+@export_multiline var texto_al_coger: String = ""
 ## Lo que dice si vuelves a tocarlo cuando ya cogiste lo que había dentro.
 @export var texto_vacio: String = "Ya cogí lo que había aquí."
 
@@ -66,18 +74,24 @@ func _ready() -> void:
 	mouse_exited.connect(_on_mouse_exited)
 
 
-## El ratón entra: iluminamos el objeto, enseñamos su nombre y ponemos la "manita".
+## Ilumina el objeto y enseña su nombre (o lo deja normal). Es pública porque
+## también la usa el HUD al pasar un ítem arrastrado por encima.
+func resaltar(encendido: bool) -> void:
+	var brillo: float = brillo_resaltado if encendido else 1.0
+	$Sprite.modulate = Color(brillo, brillo, brillo)
+	$Nombre.visible = encendido
+
+
+## El ratón entra: resaltamos y ponemos la "manita".
 ## (En pantallas táctiles no existe "pasar por encima": esto es solo una ayuda en PC.)
 func _on_mouse_entered() -> void:
-	$Sprite.modulate = Color(brillo_resaltado, brillo_resaltado, brillo_resaltado)
-	$Nombre.visible = true
+	resaltar(true)
 	Input.set_default_cursor_shape(Input.CURSOR_POINTING_HAND)
 
 
 ## El ratón sale: todo vuelve a la normalidad.
 func _on_mouse_exited() -> void:
-	$Sprite.modulate = Color.WHITE
-	$Nombre.visible = false
+	resaltar(false)
 	Input.set_default_cursor_shape(Input.CURSOR_ARROW)
 
 
@@ -93,8 +107,21 @@ func _on_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> voi
 			inspeccionar()
 
 
-## Pide al jugador que venga hasta el objeto y, SOLO si llega, actúa.
+## Tocarlo: ir hasta él y hacer su acción obvia.
 func _ir_y_actuar() -> void:
+	_ir_y(_describir)
+
+
+## Le han soltado encima un ítem del inventario: ir hasta él y usarlo.
+func usar_item(item: ItemData) -> void:
+	# bind() "pega" el ítem: cuando se llame, será _usar_item(item).
+	_ir_y(_usar_item.bind(item))
+
+
+## Pide al jugador que venga hasta el objeto y, SOLO si llega, hace "accion".
+## "accion" es un Callable: una función guardada en una variable para llamarla
+## después con accion.call().
+func _ir_y(accion: Callable) -> void:
 	# Buscamos al jugador por su grupo: así el objeto no necesita saber
 	# dónde está en el árbol de la escena.
 	var jugador := get_tree().get_first_node_in_group("jugador")
@@ -111,10 +138,7 @@ func _ir_y_actuar() -> void:
 	# Mientras tanto todo sigue: el jugador camina, la cámara se mueve...
 	var llegado: bool = await jugador.destino_terminado
 	if llegado:
-		print("Has llegado a: %s" % nombre)
-		_describir()
-	else:
-		print("(Viaje a %s cancelado)" % nombre)
+		accion.call()
 
 
 ## Mirar el objeto con la lupa: el jugador se gira hacia él (sin moverse)
@@ -133,7 +157,7 @@ func inspeccionar() -> void:
 ## La "acción obvia" del objeto, contada en un bocadillo.
 ## (Coger de verdad llegará en la fase 4, con el inventario.)
 func _describir() -> void:
-	if item_que_da != null:
+	if item_que_da != null and item_necesario == "":
 		_recoger()
 	elif texto_no_puedo != "":
 		_decir(texto_no_puedo)
@@ -154,7 +178,7 @@ func _recoger() -> void:
 		_decir("Ya llevo el %s en el bolsillo." % item_que_da.nombre.to_lower())
 		return
 
-	_decir("Te llevas: %s." % item_que_da.nombre)
+	_decir(texto_al_coger if texto_al_coger != "" else "Te llevas: %s." % item_que_da.nombre)
 	# Lo apuntamos en el GameState para que siga así al volver al escenario.
 	GameState.guardar_estado(self, "recogido", true)
 	if not desaparece_al_coger:
@@ -174,6 +198,16 @@ func _recoger() -> void:
 	tween.tween_property(self, "modulate:a", 0.0, 0.3)
 	# chain(): lo siguiente, DESPUÉS de las anteriores. Al terminar, se borra.
 	tween.chain().tween_callback(queue_free)
+
+
+## Usar un ítem del inventario sobre este objeto (ya estamos a su lado).
+func _usar_item(item: ItemData) -> void:
+	# 1. ¿Es la herramienta que hace falta para cogerlo?
+	if item_que_da != null and item_necesario == item.id:
+		_recoger()
+		return
+	# 2. Si no, que decidan las recetas de "ítem + objeto".
+	_decir(Recetas.usar_en_objeto(item, id, nombre))
 
 
 ## Muestra un texto en el bocadillo (o en la consola si la escena no tiene).

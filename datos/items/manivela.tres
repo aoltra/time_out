@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://datos/ItemData.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://arte/objetos/manivela.png" id="2_icono"]
+
+[resource]
+script = ExtResource("1_script")
+id = "manivela"
+nombre = "Manivela"
+icono = ExtResource("2_icono")
+descripcion = "Una manivela con forma de L, todavía con un poco de chicle. Encaja en algún agujero cuadrado."
