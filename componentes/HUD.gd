@@ -48,6 +48,7 @@ func _crear_hueco(item: ItemData) -> Control:
 	hueco.item = item  # Antes de add_child, para que su _ready() ya lo tenga.
 	# El hueco sabe arrastrarse solo; al HUD solo le avisa cuando lo TOCAN.
 	hueco.tocado.connect(_on_item_tocado)
+	hueco.combinado.connect(_on_items_combinados)
 	return hueco
 
 
@@ -58,11 +59,22 @@ func _on_item_tocado(item: ItemData) -> void:
 	inspeccionar_item(item)
 
 
+## Se ha soltado un ítem encima de otro.
+## PROVISIONAL: en el paso 6.3 aquí se consultará la tabla de recetas.
+func _on_items_combinados(arrastrado: ItemData, destino: ItemData) -> void:
+	_decir("¿%s con %s? Mmm… (las recetas llegan en el paso 6.3)" \
+			% [arrastrado.nombre, destino.nombre.to_lower()])
+
+
 ## Muestra la descripción de un ítem del inventario en el bocadillo.
 func inspeccionar_item(item: ItemData) -> void:
 	var texto := item.descripcion
 	if texto == "":
 		texto = "%s. Nada que destacar." % item.nombre
+	_decir(texto)
+
+
+func _decir(texto: String) -> void:
 	var dialogo := get_tree().get_first_node_in_group("dialogo")
 	if dialogo != null:
 		dialogo.mostrar(texto)
@@ -92,9 +104,7 @@ func _on_capa_lupa_gui_input(event: InputEvent) -> void:
 	if objeto != null:
 		objeto.inspeccionar()
 	else:
-		var dialogo := get_tree().get_first_node_in_group("dialogo")
-		if dialogo != null:
-			dialogo.mostrar(texto_nada)
+		_decir(texto_nada)
 
 
 ## Pregunta al motor de física: "¿qué objeto interactivo hay en este punto?".

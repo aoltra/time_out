@@ -10,11 +10,20 @@ border_width_right = 1
 border_width_bottom = 1
 border_color = Color(0.545, 0.608, 0.706, 1)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_resaltado"]
+bg_color = Color(0.353, 0.412, 0.533, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.996, 0.682, 0.204, 1)
+
 [node name="ItemInventario" type="PanelContainer"]
 custom_minimum_size = Vector2(24, 24)
 size_flags_vertical = 4
 theme_override_styles/panel = SubResource("StyleBoxFlat_hueco")
 script = ExtResource("1_script")
+estilo_resaltado = SubResource("StyleBoxFlat_resaltado")
 
 [node name="Icono" type="TextureRect" parent="."]
 layout_mode = 2
