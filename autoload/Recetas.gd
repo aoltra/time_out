@@ -7,15 +7,19 @@ extends Node
 
 const RUTA: String = "res://datos/recetas.json"
 
-## Lo que dice el personaje si dos ítems no se pueden combinar.
-## (En el paso 6.5 habrá frases graciosas distintas.)
-const TEXTO_NO_COMBINAN: String = "No se me ocurre cómo juntar %s con %s."
-## Lo que dice si un ítem no sirve con un objeto del escenario.
-const TEXTO_NO_SIRVE: String = "Usar %s con %s no sirve de nada."
+## Por si el JSON no trae frases genéricas.
+const FALLO_POR_DEFECTO: String = "No se me ocurre cómo juntar {a} con {b}."
 
 # Lista de recetas tal cual vienen del JSON: cada una es un Dictionary con
 # "ingredientes" (lista de 2 ids), "resultado" (id) y "texto".
 var _recetas: Array = []
+# Frases para combinaciones concretas que NO funcionan: "ingredientes" y "texto".
+var _fallos: Array = []
+# Frases para cualquier otro fallo, con {a} y {b} en lugar de los nombres
+# ({A} y {B}: con la primera letra en mayúscula, para empezar una frase).
+var _fallos_genericos: Array = []
+# La última frase genérica dicha, para no repetirla dos veces seguidas.
+var _ultima_generica: String = ""
 
 
 func _ready() -> void:
@@ -42,6 +46,9 @@ func _cargar() -> void:
 		push_error("%s debe ser { \"recetas\": [ ... ] }" % RUTA)
 		return
 	_recetas = datos["recetas"]
+	# get(..., []): si el JSON no trae fallos, listas vacías (no es un error).
+	_fallos = datos.get("fallos", [])
+	_fallos_genericos = datos.get("fallos_genericos", [])
 
 	# 3. Comprobar que los resultados existen: mejor un aviso al arrancar que
 	#    un fallo raro en mitad de la partida.
@@ -53,12 +60,43 @@ func _cargar() -> void:
 
 ## Busca la receta de dos ítems (en cualquier orden). {} si no hay.
 func buscar(id_a: String, id_b: String) -> Dictionary:
-	for receta in _recetas:
-		var ingredientes: Array = receta["ingredientes"]
+	return _buscar_en(_recetas, id_a, id_b)
+
+
+## Busca en una lista (recetas o fallos) la entrada con esos dos ingredientes,
+## en cualquier orden. {} si no hay.
+func _buscar_en(lista: Array, id_a: String, id_b: String) -> Dictionary:
+	for entrada in lista:
+		var ingredientes: Array = entrada["ingredientes"]
 		if (ingredientes[0] == id_a and ingredientes[1] == id_b) \
 				or (ingredientes[0] == id_b and ingredientes[1] == id_a):
-			return receta
+			return entrada
 	return {}
+
+
+## La frase cuando A y B no hacen nada juntos: primero una específica para esa
+## pareja (que a veces da una pista); si no hay, una genérica al azar.
+func frase_de_fallo(id_a: String, nombre_a: String, id_b: String, nombre_b: String) -> String:
+	var fallo := _buscar_en(_fallos, id_a, id_b)
+	if not fallo.is_empty():
+		return fallo["texto"]
+
+	var plantilla := FALLO_POR_DEFECTO
+	if not _fallos_genericos.is_empty():
+		plantilla = _fallos_genericos.pick_random()
+		# Con más de una frase, evitamos repetir la última.
+		while _fallos_genericos.size() > 1 and plantilla == _ultima_generica:
+			plantilla = _fallos_genericos.pick_random()
+		_ultima_generica = plantilla
+	# format() sustituye cada {clave} por su valor del diccionario.
+	var a := nombre_a.to_lower()
+	var b := nombre_b.to_lower()
+	return plantilla.format({"a": a, "b": b, "A": _mayuscula_inicial(a), "B": _mayuscula_inicial(b)})
+
+
+## "silbato dorado" → "Silbato dorado" (capitalize() pondría "Silbato Dorado").
+func _mayuscula_inicial(texto: String) -> String:
+	return texto.left(1).to_upper() + texto.substr(1)
 
 
 ## Intenta combinar dos ítems del inventario. Si hay receta, gasta los dos
@@ -66,7 +104,7 @@ func buscar(id_a: String, id_b: String) -> Dictionary:
 func combinar(a: ItemData, b: ItemData) -> String:
 	var receta := buscar(a.id, b.id)
 	if receta.is_empty():
-		return TEXTO_NO_COMBINAN % [a.nombre.to_lower(), b.nombre.to_lower()]
+		return frase_de_fallo(a.id, a.nombre, b.id, b.nombre)
 
 	return _aplicar(receta)
 
@@ -76,7 +114,7 @@ func combinar(a: ItemData, b: ItemData) -> String:
 func usar_en_objeto(item: ItemData, id_objeto: String, nombre_objeto: String) -> String:
 	var receta := {} if id_objeto == "" else buscar(item.id, id_objeto)
 	if receta.is_empty():
-		return TEXTO_NO_SIRVE % [item.nombre.to_lower(), nombre_objeto.to_lower()]
+		return frase_de_fallo(item.id, item.nombre, id_objeto, nombre_objeto)
 	return _aplicar(receta)
 
 

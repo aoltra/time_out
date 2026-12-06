@@ -5,5 +5,41 @@
 			"resultado": "palo_pegajoso",
 			"texto": "Pegas el chicle en la punta del palo. ¡Puaj! Pero funciona: ahora tienes un palo pegajoso."
 		}
+	],
+
+	"fallos": [
+		{
+			"ingredientes": ["palo_escoba", "manivela_verja"],
+			"texto": "Llego con el palo… pero la manivela resbala. Le falta algo en la punta que pegue."
+		},
+		{
+			"ingredientes": ["chicle", "manivela_verja"],
+			"texto": "Estiro el brazo con el chicle en la mano… y nada. Necesito algo largo para llegar."
+		},
+		{
+			"ingredientes": ["toalla", "chicle"],
+			"texto": "¿Una toalla con chicle? Así no hay quien se seque."
+		},
+		{
+			"ingredientes": ["silbato", "puerta_almacen"],
+			"texto": "¡PIIIII! Falta técnica a la puerta. No se ha inmutado."
+		},
+		{
+			"ingredientes": ["chicle", "puerta_almacen"],
+			"texto": "Meter chicle en la cerradura… Al conserje le daría un infarto."
+		},
+		{
+			"ingredientes": ["palo_pegajoso", "puerta_almacen"],
+			"texto": "Ahora la puerta está pegajosa Y cerrada. Gran trabajo."
+		}
+	],
+
+	"fallos_genericos": [
+		"¿{A} con {b}? Eso no tiene ni pies ni cabeza.",
+		"Lo intento con {a}… y nada. Como un tiro desde el centro del campo.",
+		"Mi entrenador diría: «¡Piensa la jugada!». Y es que {a} y {b} no pegan.",
+		"Si {a} sirviera para eso, sería magia. Y no soy mago.",
+		"Ni de broma. Ni en tiempo muerto.",
+		"Hmm… {a} con {b}. No. Siguiente idea."
 	]
 }

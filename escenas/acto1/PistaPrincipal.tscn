@@ -395,6 +395,7 @@ textura = ExtResource("3_silbato")
 [node name="Manivela" parent="Objetos" instance=ExtResource("2_objeto")]
 position = Vector2(900, 320)
 nombre = "Manivela"
+id = "manivela_verja"
 texto_inspeccion = "Una manivela. Parece de la caja de engranajes de la canasta."
 texto_no_puedo = "Está demasiado lejos. Mi brazo no es de goma."
 item_que_da = ExtResource("14_manivela")
@@ -412,6 +413,7 @@ puerta_llegada = "PuertaPista"
 [node name="PuertaAlmacen" parent="Objetos" instance=ExtResource("puerta")]
 position = Vector2(1150, 320)
 nombre = "Almacén"
+id = "puerta_almacen"
 texto_inspeccion = "La puerta del almacén de material. Tiene un candado dorado. Dorado como… algo que he visto brillar allá arriba."
 texto_no_puedo = "El almacén ya está abierto, pero eso es otra historia (Acto II)."
 requiere_item = "llave_dorada"
