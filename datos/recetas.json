@@ -1,0 +1,9 @@
+{
+	"recetas": [
+		{
+			"ingredientes": ["chicle", "palo_escoba"],
+			"resultado": "palo_pegajoso",
+			"texto": "Pegas el chicle en la punta del palo. ¡Puaj! Pero funciona: ahora tienes un palo pegajoso."
+		}
+	]
+}

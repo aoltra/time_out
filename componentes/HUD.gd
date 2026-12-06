@@ -59,11 +59,10 @@ func _on_item_tocado(item: ItemData) -> void:
 	inspeccionar_item(item)
 
 
-## Se ha soltado un ítem encima de otro.
-## PROVISIONAL: en el paso 6.3 aquí se consultará la tabla de recetas.
+## Se ha soltado un ítem encima de otro: que decidan las recetas.
+## (Si se combinan, el GameState avisa y la barra se redibuja sola.)
 func _on_items_combinados(arrastrado: ItemData, destino: ItemData) -> void:
-	_decir("¿%s con %s? Mmm… (las recetas llegan en el paso 6.3)" \
-			% [arrastrado.nombre, destino.nombre.to_lower()])
+	_decir(Recetas.combinar(arrastrado, destino))
 
 
 ## Muestra la descripción de un ítem del inventario en el bocadillo.

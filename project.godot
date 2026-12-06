@@ -19,6 +19,7 @@ config/features=PackedStringArray("4.7", "GL Compatibility")
 
 GameState="*res://autoload/GameState.gd"
 CambioEscena="*res://autoload/CambioEscena.tscn"
+Recetas="*res://autoload/Recetas.gd"
 
 [display]
 
