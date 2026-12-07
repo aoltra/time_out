@@ -15,6 +15,10 @@
 [ext_resource type="Resource" path="res://datos/items/manivela.tres" id="14_manivela"]
 [ext_resource type="Texture2D" path="res://arte/objetos/toalla.png" id="13_toalla"]
 [ext_resource type="PackedScene" path="res://componentes/Puerta.tscn" id="puerta"]
+[ext_resource type="Resource" path="res://datos/items/pizarra_tactica.tres" id="i_pizarra"]
+[ext_resource type="Texture2D" path="res://arte/objetos/pizarra_tactica.png" id="t_pizarra"]
+[ext_resource type="Resource" path="res://datos/items/nota.tres" id="i_nota"]
+[ext_resource type="Texture2D" path="res://arte/objetos/nota.png" id="t_nota"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_suelo"]
 size = Vector2(1280, 40)
@@ -402,6 +406,51 @@ item_que_da = ExtResource("14_manivela")
 item_necesario = "palo_pegajoso"
 texto_al_coger = "Metes el palo pegajoso entre los barrotes y… ¡pescada! La manivela se queda pegada al chicle."
 textura = ExtResource("5_manivela")
+
+[node name="Pizarra" parent="Objetos" instance=ExtResource("2_objeto")]
+position = Vector2(596, 320)
+nombre = "Pizarra táctica"
+texto_inspeccion = "La pizarra táctica del míster, tirada en el círculo central. Él nunca la suelta…"
+item_que_da = ExtResource("i_pizarra")
+textura = ExtResource("t_pizarra")
+
+[node name="Nota" parent="Objetos" instance=ExtResource("2_objeto")]
+position = Vector2(684, 320)
+nombre = "Nota"
+texto_inspeccion = "Una nota pegada al parqué con esparadrapo. La letra es enorme y muy, muy enfadada."
+item_que_da = ExtResource("i_nota")
+textura = ExtResource("t_nota")
+
+[node name="Marcador" parent="Objetos" instance=ExtResource("2_objeto")]
+position = Vector2(640, 64)
+nombre = "Marcador"
+texto_inspeccion = "00:00. Y un letrero rojo que parpadea: «TIEMPO MUERTO». El reloj del pabellón está parado."
+texto_no_puedo = "Está demasiado alto. Y no veo ningún botón de «reanudar»."
+tamano_toque = Vector2(160, 48)
+
+[node name="Verja" parent="Objetos" instance=ExtResource("2_objeto")]
+position = Vector2(900, 290)
+nombre = "Verja de las gradas"
+id = "verja"
+texto_inspeccion = "Una verja cerrada con candado. Detrás, en el suelo, hay una manivela. Entre los barrotes cabe un brazo… o algo más largo."
+texto_no_puedo = "Cerrada. Por los barrotes cabe el brazo, pero no llego a nada."
+tamano_toque = Vector2(180, 60)
+
+[node name="CajaEngranajes" parent="Objetos" instance=ExtResource("2_objeto")]
+position = Vector2(1070, 256)
+nombre = "Caja de engranajes"
+id = "caja_engranajes"
+texto_inspeccion = "Una caja de engranajes con un agujero cuadrado. Sirve para subir y bajar la canasta norte. Le falta la manivela."
+texto_no_puedo = "Meto el dedo en el agujero. No gira. Necesito algo con forma de L."
+tamano_toque = Vector2(24, 24)
+
+[node name="Canasta" parent="Objetos" instance=ExtResource("2_objeto")]
+position = Vector2(1240, 110)
+nombre = "Canasta norte"
+id = "canasta"
+texto_inspeccion = "La canasta norte, subida hasta el techo. En la red brilla algo metálico… desde aquí no veo qué es."
+texto_no_puedo = "Ni saltando como un canguro llego hasta ahí arriba."
+tamano_toque = Vector2(60, 80)
 
 [node name="PuertaVestibulo" parent="Objetos" instance=ExtResource("puerta")]
 position = Vector2(120, 320)

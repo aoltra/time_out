@@ -1,0 +1,270 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://componentes/Jugador.tscn" id="1_jugador"]
+[ext_resource type="PackedScene" path="res://componentes/HUD.tscn" id="2_hud"]
+[ext_resource type="PackedScene" path="res://componentes/DialogBox.tscn" id="3_dialogo"]
+[ext_resource type="PackedScene" path="res://componentes/Puerta.tscn" id="puerta"]
+[ext_resource type="PackedScene" path="res://componentes/ObjetoEscenario.tscn" id="objeto"]
+[ext_resource type="Resource" path="res://datos/items/balon_desinflado.tres" id="i_balon"]
+[ext_resource type="Texture2D" path="res://arte/objetos/balon_desinflado.png" id="t_balon"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_suelo"]
+size = Vector2(640, 40)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_limite"]
+size = Vector2(20, 400)
+
+[node name="Parking" type="Node2D"]
+
+[node name="Fondo" type="Node2D" parent="."]
+
+[node name="Cielo" type="ColorRect" parent="Fondo"]
+mouse_filter = 2
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 640.0
+offset_bottom = 320.0
+color = Color(0.000, 0.600, 0.859, 1)
+
+[node name="CieloBajo" type="ColorRect" parent="Fondo"]
+mouse_filter = 2
+offset_left = 0.0
+offset_top = 200.0
+offset_right = 640.0
+offset_bottom = 320.0
+color = Color(0.173, 0.910, 0.961, 1)
+
+[node name="Sol" type="ColorRect" parent="Fondo"]
+mouse_filter = 2
+offset_left = 60.0
+offset_top = 40.0
+offset_right = 88.0
+offset_bottom = 68.0
+color = Color(0.996, 0.906, 0.380, 1)
+
+[node name="Fachada" type="ColorRect" parent="Fondo"]
+mouse_filter = 2
+offset_left = 400.0
+offset_top = 110.0
+offset_right = 640.0
+offset_bottom = 320.0
+color = Color(0.918, 0.831, 0.667, 1)
+
+[node name="Cornisa" type="ColorRect" parent="Fondo"]
+mouse_filter = 2
+offset_left = 392.0
+offset_top = 100.0
+offset_right = 640.0
+offset_bottom = 112.0
+color = Color(0.761, 0.522, 0.412, 1)
+
+[node name="Rotulo" type="Label" parent="Fondo/Fachada"]
+offset_left = 20.0
+offset_top = 14.0
+offset_right = 220.0
+offset_bottom = 40.0
+theme_override_colors/font_color = Color(0.451, 0.243, 0.224, 1)
+theme_override_font_sizes/font_size = 14
+text = "PABELLÓN MUNICIPAL"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Ventana1" type="ColorRect" parent="Fondo/Fachada"]
+mouse_filter = 2
+offset_left = 20.0
+offset_top = 60.0
+offset_right = 70.0
+offset_bottom = 90.0
+color = Color(0.353, 0.412, 0.533, 1)
+
+[node name="Ventana2" type="ColorRect" parent="Fondo/Fachada"]
+mouse_filter = 2
+offset_left = 170.0
+offset_top = 60.0
+offset_right = 220.0
+offset_bottom = 90.0
+color = Color(0.353, 0.412, 0.533, 1)
+
+[node name="Suelo" type="ColorRect" parent="Fondo"]
+mouse_filter = 2
+offset_left = 0.0
+offset_top = 320.0
+offset_right = 640.0
+offset_bottom = 360.0
+color = Color(0.227, 0.267, 0.400, 1)
+
+[node name="BordeSuelo" type="ColorRect" parent="Fondo"]
+mouse_filter = 2
+offset_left = 0.0
+offset_top = 320.0
+offset_right = 640.0
+offset_bottom = 323.0
+color = Color(0.353, 0.412, 0.533, 1)
+
+[node name="Linea1" type="ColorRect" parent="Fondo"]
+mouse_filter = 2
+offset_left = 20.0
+offset_top = 320.0
+offset_right = 24.0
+offset_bottom = 323.0
+color = Color(1.000, 1.000, 1.000, 1)
+
+[node name="Linea2" type="ColorRect" parent="Fondo"]
+mouse_filter = 2
+offset_left = 110.0
+offset_top = 320.0
+offset_right = 114.0
+offset_bottom = 323.0
+color = Color(1.000, 1.000, 1.000, 1)
+
+[node name="Linea3" type="ColorRect" parent="Fondo"]
+mouse_filter = 2
+offset_left = 290.0
+offset_top = 320.0
+offset_right = 294.0
+offset_bottom = 323.0
+color = Color(1.000, 1.000, 1.000, 1)
+
+[node name="Linea4" type="ColorRect" parent="Fondo"]
+mouse_filter = 2
+offset_left = 380.0
+offset_top = 320.0
+offset_right = 384.0
+offset_bottom = 323.0
+color = Color(1.000, 1.000, 1.000, 1)
+
+[node name="Coche" type="ColorRect" parent="Fondo"]
+mouse_filter = 2
+offset_left = 110.0
+offset_top = 268.0
+offset_right = 290.0
+offset_bottom = 308.0
+color = Color(0.071, 0.306, 0.537, 1)
+
+[node name="Techo" type="ColorRect" parent="Fondo/Coche"]
+mouse_filter = 2
+offset_left = 40.0
+offset_top = -24.0
+offset_right = 130.0
+offset_bottom = 0.0
+color = Color(0.071, 0.306, 0.537, 1)
+
+[node name="Ventanilla1" type="ColorRect" parent="Fondo/Coche"]
+mouse_filter = 2
+offset_left = 48.0
+offset_top = -18.0
+offset_right = 82.0
+offset_bottom = 0.0
+color = Color(0.753, 0.796, 0.863, 1)
+
+[node name="Ventanilla2" type="ColorRect" parent="Fondo/Coche"]
+mouse_filter = 2
+offset_left = 88.0
+offset_top = -18.0
+offset_right = 122.0
+offset_bottom = 0.0
+color = Color(0.753, 0.796, 0.863, 1)
+
+[node name="PuertaMalCerrada" type="ColorRect" parent="Fondo/Coche"]
+mouse_filter = 2
+offset_left = 86.0
+offset_top = 2.0
+offset_right = 90.0
+offset_bottom = 36.0
+color = Color(0.094, 0.078, 0.145, 1)
+
+[node name="Faro" type="ColorRect" parent="Fondo/Coche"]
+mouse_filter = 2
+offset_left = 172.0
+offset_top = 8.0
+offset_right = 180.0
+offset_bottom = 16.0
+color = Color(0.996, 0.906, 0.380, 1)
+
+[node name="RuedaIzq" type="ColorRect" parent="Fondo/Coche"]
+mouse_filter = 2
+offset_left = 20.0
+offset_top = 30.0
+offset_right = 48.0
+offset_bottom = 52.0
+color = Color(0.094, 0.078, 0.145, 1)
+
+[node name="RuedaDer" type="ColorRect" parent="Fondo/Coche"]
+mouse_filter = 2
+offset_left = 132.0
+offset_top = 30.0
+offset_right = 160.0
+offset_bottom = 52.0
+color = Color(0.094, 0.078, 0.145, 1)
+
+[node name="Etiqueta" type="Label" parent="Fondo/Coche"]
+offset_left = 30.0
+offset_top = -42.0
+offset_right = 150.0
+offset_bottom = -28.0
+theme_override_colors/font_color = Color(0.094, 0.078, 0.145, 1)
+theme_override_font_sizes/font_size = 10
+text = "Coche del míster"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Objetos" type="Node2D" parent="."]
+
+[node name="Coche" parent="Objetos" instance=ExtResource("objeto")]
+position = Vector2(200, 294)
+nombre = "Coche del míster"
+id = "coche"
+texto_inspeccion = "El coche del míster. El motor todavía está caliente y la puerta, mal cerrada. ¿Dónde se habrá metido?"
+texto_no_puedo = "No pienso tocar el coche del míster. Me cae una bronca seguro."
+tamano_toque = Vector2(180, 64)
+
+[node name="Balon" parent="Objetos" instance=ExtResource("objeto")]
+position = Vector2(232, 320)
+nombre = "Balón desinflado"
+texto_inspeccion = "Debajo del coche asoma un balón… bastante triste."
+item_que_da = ExtResource("i_balon")
+texto_al_coger = "Saco el balón de debajo del coche. Está desinflado, pero me lo guardo por si acaso."
+textura = ExtResource("t_balon")
+
+[node name="PuertaPabellon" parent="Objetos" instance=ExtResource("puerta")]
+position = Vector2(540, 320)
+nombre = "Pabellón"
+texto_inspeccion = "Las puertas automáticas del pabellón. Se abren solas al acercarte… qué modernas."
+escena_destino = "res://escenas/acto1/Vestibulo.tscn"
+puerta_llegada = "PuertaParking"
+tamano = Vector2(70, 110)
+color = Color(0.753, 0.796, 0.863, 1)
+
+[node name="SueloFisico" type="StaticBody2D" parent="."]
+
+[node name="Colision" type="CollisionShape2D" parent="SueloFisico"]
+position = Vector2(320, 340)
+shape = SubResource("RectangleShape2D_suelo")
+
+[node name="Limites" type="StaticBody2D" parent="."]
+
+[node name="Izquierdo" type="CollisionShape2D" parent="Limites"]
+position = Vector2(-10, 180)
+shape = SubResource("RectangleShape2D_limite")
+
+[node name="Derecho" type="CollisionShape2D" parent="Limites"]
+position = Vector2(650, 180)
+shape = SubResource("RectangleShape2D_limite")
+
+[node name="Jugador" parent="." instance=ExtResource("1_jugador")]
+position = Vector2(40, 300)
+
+[node name="Camara" type="Camera2D" parent="Jugador"]
+limit_left = 0
+limit_top = 0
+limit_right = 640
+limit_bottom = 360
+position_smoothing_enabled = true
+position_smoothing_speed = 6.0
+drag_horizontal_enabled = true
+drag_left_margin = 0.25
+drag_right_margin = 0.25
+
+[node name="HUD" parent="." instance=ExtResource("2_hud")]
+
+[node name="DialogBox" parent="." instance=ExtResource("3_dialogo")]

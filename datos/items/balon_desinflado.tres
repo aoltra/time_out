@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://datos/ItemData.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://arte/objetos/balon_desinflado.png" id="2_icono"]
+
+[resource]
+script = ExtResource("1_script")
+id = "balon_desinflado"
+nombre = "Balón desinflado"
+icono = ExtResource("2_icono")
+descripcion = "Un balón más desinflado que el equipo en el último cuarto. Bota menos que una sandía."

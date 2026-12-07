@@ -49,41 +49,6 @@ offset_right = 640.0
 offset_bottom = 323.0
 color = Color(0.545, 0.608, 0.706, 1)
 
-[node name="PuertaParking" type="ColorRect" parent="Fondo"]
-mouse_filter = 2
-offset_left = 10.0
-offset_top = 210.0
-offset_right = 80.0
-offset_bottom = 320.0
-color = Color(0.227, 0.267, 0.400, 1)
-
-[node name="CristalIzq" type="ColorRect" parent="Fondo/PuertaParking"]
-mouse_filter = 2
-offset_left = 4.0
-offset_top = 4.0
-offset_right = 34.0
-offset_bottom = 110.0
-color = Color(0.753, 0.796, 0.863, 1)
-
-[node name="CristalDer" type="ColorRect" parent="Fondo/PuertaParking"]
-mouse_filter = 2
-offset_left = 36.0
-offset_top = 4.0
-offset_right = 66.0
-offset_bottom = 110.0
-color = Color(0.753, 0.796, 0.863, 1)
-
-[node name="Etiqueta" type="Label" parent="Fondo/PuertaParking"]
-offset_left = -10.0
-offset_top = -16.0
-offset_right = 80.0
-offset_bottom = -2.0
-theme_override_colors/font_color = Color(0.094, 0.078, 0.145, 1)
-theme_override_font_sizes/font_size = 10
-text = "Parking"
-horizontal_alignment = 1
-vertical_alignment = 1
-
 [node name="Taquilla" type="ColorRect" parent="Fondo"]
 mouse_filter = 2
 offset_left = 100.0
@@ -273,6 +238,45 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="Objetos" type="Node2D" parent="."]
+
+[node name="PuertaParking" parent="Objetos" instance=ExtResource("puerta")]
+position = Vector2(45, 320)
+nombre = "Parking"
+texto_inspeccion = "Las puertas automáticas por las que entré. Ahora no se abren ni a empujones."
+escena_destino = "res://escenas/acto1/Parking.tscn"
+puerta_llegada = "PuertaPabellon"
+requiere_flag = "partido_reanudado"
+texto_cerrada = "Las puertas automáticas no se abren desde dentro. Estamos… cerrados por dentro."
+tamano = Vector2(70, 110)
+color = Color(0.753, 0.796, 0.863, 1)
+
+[node name="Taquilla" parent="Objetos" instance=ExtResource("objeto")]
+position = Vector2(140, 300)
+nombre = "Taquilla"
+texto_inspeccion = "La taquilla de entradas, vacía. Ni entradas, ni taquillero, ni un triste caramelo."
+texto_no_puedo = "Está cerrada. Hoy no se venden entradas: hoy se resuelven misterios."
+tamano_toque = Vector2(80, 70)
+
+[node name="Vitrina" parent="Objetos" instance=ExtResource("objeto")]
+position = Vector2(230, 300)
+nombre = "Vitrina de trofeos"
+texto_inspeccion = "Trofeos del club. Hay uno de un torneo de minibasket… ¡de cuando el equipo era de mi edad!"
+texto_no_puedo = "El cristal está cerrado con llave. Y los trofeos no se tocan, que luego hay que limpiar las huellas."
+tamano_toque = Vector2(70, 100)
+
+[node name="Ascensor" parent="Objetos" instance=ExtResource("objeto")]
+position = Vector2(455, 320)
+nombre = "Ascensor"
+texto_inspeccion = "Un cartel: «Fuera de servicio». Ni el ascensor quiere trabajar hoy."
+texto_no_puedo = "Pulso el botón. Nada. Ni una lucecita."
+tamano_toque = Vector2(60, 110)
+
+[node name="Escaleras" parent="Objetos" instance=ExtResource("objeto")]
+position = Vector2(530, 320)
+nombre = "Escaleras"
+texto_inspeccion = "Cortadas con cinta amarilla: «Prohibido el paso». Hoy toca quedarse en la planta baja."
+texto_no_puedo = "Mejor no saltarse la cinta. Ya subiré cuando toque."
+tamano_toque = Vector2(60, 100)
 
 [node name="Placa" parent="Objetos" instance=ExtResource("objeto")]
 position = Vector2(295, 224)

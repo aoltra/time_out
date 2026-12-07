@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" path="res://componentes/ObjetoEscenario.tscn" id="objeto"]
 [ext_resource type="Resource" path="res://datos/items/palo_escoba.tres" id="palo_item"]
 [ext_resource type="Texture2D" path="res://arte/objetos/palo_escoba.png" id="palo_textura"]
+[ext_resource type="Texture2D" path="res://arte/objetos/cubo.png" id="t_cubo"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_suelo"]
 size = Vector2(640, 40)
@@ -276,6 +277,28 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="Objetos" type="Node2D" parent="."]
+
+[node name="PanelLlaves" parent="Objetos" instance=ExtResource("objeto")]
+position = Vector2(170, 240)
+nombre = "Panel de llaves"
+texto_inspeccion = "Todas las llaves del pabellón, cada una en su gancho… menos una: la del Cuarto de Material. Qué casualidad."
+texto_no_puedo = "Ninguna de estas llaves abre nada interesante. La que me interesa es justo la que falta."
+tamano_toque = Vector2(100, 60)
+
+[node name="Monitor" parent="Objetos" instance=ExtResource("objeto")]
+position = Vector2(320, 268)
+nombre = "Monitor de cámaras"
+texto_inspeccion = "Las cámaras enseñan la pista vacía. El marcador sigue en 00:00. Ni rastro del míster."
+texto_no_puedo = "Toco el monitor. Ahora tiene una huella mía. Nada más."
+tamano_toque = Vector2(60, 42)
+
+[node name="Cubo" parent="Objetos" instance=ExtResource("objeto")]
+position = Vector2(530, 320)
+nombre = "Cubo de la fregona"
+id = "cubo"
+texto_inspeccion = "El cubo de la fregona, lleno de agua sucia. No pienso meter la mano."
+texto_no_puedo = "Pesa demasiado para llevármelo. Y huele a… fregona."
+textura = ExtResource("t_cubo")
 
 [node name="PaloEscoba" parent="Objetos" instance=ExtResource("objeto")]
 position = Vector2(500, 320)

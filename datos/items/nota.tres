@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://datos/ItemData.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://arte/objetos/nota.png" id="2_icono"]
+
+[resource]
+script = ExtResource("1_script")
+id = "nota"
+nombre = "Nota del Señor Bocina"
+icono = ExtResource("2_icono")
+descripcion = "«He pedido un tiempo muerto... eterno. Los partidos son demasiado ruidosos y las prórrogas me dan dolor de cabeza. Si queréis recuperar a vuestro míster antes del salto inicial, demostrad que tenéis cabeza además de buen tiro. Firmado: El Señor Bocina.»"

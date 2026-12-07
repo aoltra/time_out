@@ -9,6 +9,14 @@
 
 	"fallos": [
 		{
+			"ingredientes": ["chicle", "canasta"],
+			"texto": "Buen intento, pero ni siquiera Michael Jordan llegaría desde aquí."
+		},
+		{
+			"ingredientes": ["balon_desinflado", "canasta"],
+			"texto": "Hace más ruido que un globo pinchado y bota menos que una sandía."
+		},
+		{
 			"ingredientes": ["palo_escoba", "manivela_verja"],
 			"texto": "Llego con el palo… pero la manivela resbala. Le falta algo en la punta que pegue."
 		},

@@ -35,6 +35,10 @@ extends Area2D
 @export_group("Aspecto")
 ## Imagen del objeto. La zona que se puede tocar se ajusta sola a su tamaño.
 @export var textura: Texture2D
+## Si NO tiene textura: tamaño de una zona invisible que se puede tocar, para
+## cosas que ya están dibujadas en el fondo (el marcador, la verja…).
+## La base de la zona es el origen del objeto. (0, 0) = sin zona.
+@export var tamano_toque: Vector2 = Vector2.ZERO
 ## Píxeles extra alrededor de la imagen que también cuentan como "tocar".
 ## Los objetos de 16 px son pequeños para un dedo: un margen lo pone más fácil.
 @export var margen_toque: float = 4.0
@@ -58,13 +62,10 @@ func _ready() -> void:
 		var tamano: Vector2 = textura.get_size()
 		# Subimos la imagen media altura para que su base quede en el origen.
 		$Sprite.position.y = -tamano.y / 2.0
-		# Cada objeto crea SU PROPIA forma de colisión, del tamaño de su imagen.
-		var forma := RectangleShape2D.new()
-		forma.size = tamano + Vector2(margen_toque, margen_toque) * 2.0
-		$Colision.shape = forma
-		$Colision.position.y = -tamano.y / 2.0
-		# La etiqueta del nombre, justo encima de la imagen.
-		$Nombre.position.y = -tamano.y - 16.0
+		_crear_zona(tamano + Vector2(margen_toque, margen_toque) * 2.0)
+	elif tamano_toque != Vector2.ZERO:
+		# Sin dibujo propio: solo una zona invisible sobre el fondo ("hotspot").
+		_crear_zona(tamano_toque)
 
 	# Conectamos la señal "input_event" del Area2D con nuestra función.
 	# Godot la emite cuando el ratón (o un dedo) hace algo sobre la forma de colisión.
@@ -72,6 +73,16 @@ func _ready() -> void:
 	# Y estas dos, cuando el ratón entra en la zona o sale de ella.
 	mouse_entered.connect(_on_mouse_entered)
 	mouse_exited.connect(_on_mouse_exited)
+
+
+## Cada objeto crea SU PROPIA forma de colisión, con la base en el origen, y
+## coloca la etiqueta del nombre justo encima.
+func _crear_zona(tamano: Vector2) -> void:
+	var forma := RectangleShape2D.new()
+	forma.size = tamano
+	$Colision.shape = forma
+	$Colision.position.y = -tamano.y / 2.0
+	$Nombre.position.y = -tamano.y - 16.0
 
 
 ## Ilumina el objeto y enseña su nombre (o lo deja normal). Es pública porque
