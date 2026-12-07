@@ -6,12 +6,94 @@
 [ext_resource type="PackedScene" path="res://componentes/Puerta.tscn" id="puerta"]
 [ext_resource type="PackedScene" path="res://componentes/ObjetoEscenario.tscn" id="objeto"]
 [ext_resource type="Texture2D" path="res://arte/objetos/placa.png" id="placa"]
+[ext_resource type="Script" path="res://escenas/acto1/Portazo.gd" id="portazo"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_suelo"]
 size = Vector2(640, 40)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_limite"]
 size = Vector2(20, 400)
+
+[sub_resource type="Animation" id="Animation_portazo"]
+resource_name = "portazo"
+length = 1.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("HojaIzq:size")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.12),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(6, 110), Vector2(35, 110)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("HojaDer:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.12),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(74, 210), Vector2(45, 210)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("HojaDer:size")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.12),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(6, 110), Vector2(35, 110)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("../Jugador/Camara:offset")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0.12, 0.18, 0.24, 0.3, 0.36, 0.45),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(5, -3), Vector2(-5, 3), Vector2(3, -2), Vector2(-2, 1), Vector2(0, 0)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Blam:visible")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.12, 0.9),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Blam:scale")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0.12, 0.22, 0.32),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0.4, 0.4), Vector2(1.3, 1.3), Vector2(1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_portazo"]
+_data = {
+&"portazo": SubResource("Animation_portazo")
+}
 
 [node name="Vestibulo" type="Node2D"]
 
@@ -301,6 +383,53 @@ nombre = "Pista"
 texto_inspeccion = "Por esa puerta se va a la pista principal. Huele a parqué y a linimento."
 escena_destino = "res://escenas/acto1/PistaPrincipal.tscn"
 puerta_llegada = "PuertaVestibulo"
+
+[node name="Portazo" type="Node2D" parent="."]
+script = ExtResource("portazo")
+
+[node name="Hueco" type="ColorRect" parent="Portazo"]
+mouse_filter = 2
+offset_left = 10.0
+offset_top = 210.0
+offset_right = 80.0
+offset_bottom = 320.0
+color = Color(0.173, 0.91, 0.961, 1)
+
+[node name="HojaIzq" type="ColorRect" parent="Portazo"]
+mouse_filter = 2
+offset_left = 10.0
+offset_top = 210.0
+offset_right = 16.0
+offset_bottom = 320.0
+color = Color(0.753, 0.796, 0.863, 1)
+
+[node name="HojaDer" type="ColorRect" parent="Portazo"]
+mouse_filter = 2
+offset_left = 74.0
+offset_top = 210.0
+offset_right = 80.0
+offset_bottom = 320.0
+color = Color(0.753, 0.796, 0.863, 1)
+
+[node name="Blam" type="Label" parent="Portazo"]
+visible = false
+offset_left = 0.0
+offset_top = 150.0
+offset_right = 120.0
+offset_bottom = 180.0
+pivot_offset = Vector2(60, 15)
+theme_override_colors/font_color = Color(0.894, 0.231, 0.267, 1)
+theme_override_colors/font_outline_color = Color(0.094, 0.078, 0.145, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 22
+text = "¡BLAM!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Portazo"]
+libraries = {
+&"": SubResource("AnimationLibrary_portazo")
+}
 
 [node name="SueloFisico" type="StaticBody2D" parent="."]
 

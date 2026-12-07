@@ -296,8 +296,8 @@ tamano_toque = Vector2(60, 42)
 position = Vector2(530, 320)
 nombre = "Cubo de la fregona"
 id = "cubo"
-texto_inspeccion = "El cubo de la fregona, lleno de agua sucia. No pienso meter la mano."
-texto_no_puedo = "Pesa demasiado para llevármelo. Y huele a… fregona."
+texto_inspeccion = "El cubo de la fregona, lleno de agua sucia. No pienso meter la mano… aunque podría mojar algo en él."
+texto_no_puedo = "Pesa demasiado para llevármelo. Pero si traigo algo que absorba, lo puedo empapar aquí."
 textura = ExtResource("t_cubo")
 
 [node name="PaloEscoba" parent="Objetos" instance=ExtResource("objeto")]

@@ -4,10 +4,35 @@
 			"ingredientes": ["chicle", "palo_escoba"],
 			"resultado": "palo_pegajoso",
 			"texto": "Pegas el chicle en la punta del palo. ¡Puaj! Pero funciona: ahora tienes un palo pegajoso."
+		},
+		{
+			"ingredientes": ["toalla", "cubo"],
+			"resultado": "toalla_mojada",
+			"texto": "Hundes la toalla en el cubo. ¡Plof! Sale chorreando y pesa el triple. Huele fatal, pero pesa."
 		}
 	],
 
 	"fallos": [
+		{
+			"ingredientes": ["palo_escoba", "cubo"],
+			"texto": "Remuevo el agua sucia con el palo. Ahora está sucia Y removida."
+		},
+		{
+			"ingredientes": ["chicle", "cubo"],
+			"texto": "¿Chicle remojado? Eso no lo come ni el Señor Bocina."
+		},
+		{
+			"ingredientes": ["silbato", "cubo"],
+			"texto": "Pito debajo del agua: ¡glu-glu-piii! Suena fatal y el silbato sale oliendo a fregona."
+		},
+		{
+			"ingredientes": ["balon_desinflado", "cubo"],
+			"texto": "El balón flota… desinflado y mojado. Peor imposible."
+		},
+		{
+			"ingredientes": ["toalla_mojada", "cubo"],
+			"texto": "Ya está empapada. Si la mojo más, se convierte en una fregona."
+		},
 		{
 			"ingredientes": ["chicle", "canasta"],
 			"texto": "Buen intento, pero ni siquiera Michael Jordan llegaría desde aquí."

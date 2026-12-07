@@ -13,6 +13,10 @@ extends Node
 ##
 ## Uso:  CambioEscena.ir_a("res://escenas/acto1/Vestibulo.tscn", "PuertaPista")
 
+## Se emite cuando termina un cambio de escenario (la pantalla ya está aclarada
+## y el jugador desbloqueado). Útil para empezar una escena animada al llegar.
+signal transicion_terminada
+
 ## Segundos que tarda en oscurecerse la pantalla (y otros tantos en aclararse).
 @export var duracion_fundido: float = 0.25
 
@@ -66,6 +70,12 @@ func ir_a(escena: String, puerta_llegada: String = "") -> void:
 	_bloquear_jugador(false)
 	_negro.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_en_transicion = false
+	transicion_terminada.emit()
+
+
+## ¿Hay un cambio de escenario en marcha?
+func en_transicion() -> bool:
+	return _en_transicion
 
 
 ## Anima la transparencia del Negro hasta "alfa" (1 = negro total, 0 = invisible)
